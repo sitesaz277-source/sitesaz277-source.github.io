@@ -52,10 +52,19 @@
         <a href="index.html" class="btn">🏠 بازگشت به سایت</a>
     </div>
 
-    <script>
+        <script>
         document.addEventListener("DOMContentLoaded", () => {
-            const randomNum = Math.floor(Math.random() * 9000) + 1000;
-            document.getElementById("customerNum").textContent = randomNum;
+            const API_URL = "https://script.google.com/macros/s/AKfycbx_I0vbFJ4Oq-d1DtFF2gWXZfXQnjSNB2epzVu3DM2OWqlK8kI4Yo952TzW5bDX4Vy3uQ/exec";
+
+            fetch(API_URL)
+                .then(response => response.json())
+                .then(data => {
+                    document.getElementById("customerNum").textContent = data.number;
+                })
+                .catch(error => {
+                    document.getElementById("customerNum").textContent = "خطا در دریافت کد";
+                    console.error("Error:", error);
+                });
         });
     </script>
 </body>
