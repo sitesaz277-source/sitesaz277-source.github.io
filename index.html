@@ -4,50 +4,97 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>سایت ساز | بهترین سرویس طراحی سایت و هاست</title>
-    <meta name="google-site-verification" content="PsGFicwlm8Y_eb_uEx8ZZiYsIm8dShpl6SRsou5nK4o" />
-        <!-- کدهای عکس پیش‌نمایش برای تلگرام و شبکه‌های اجتماعی -->
+    <link href="https://cdn.jsdelivr.net/gh/rastikerdar/vazirmatn@v33.003/Vazirmatn-font-face.css" rel="stylesheet" type="text/css" />
+    
+    <!-- کدهای عکس پیش‌نمایش برای تلگرام و شبکه‌های اجتماعی -->
     <meta property="og:title" content="سایت ساز | بهترین سرویس طراحی سایت و هاست">
     <meta property="og:description" content="طراحی انواع سایت‌های فروشگاهی و شخصی با بهترین کیفیت و قیمت">
     <meta property="og:image" content="https://sitesaz277-source.github.io/preview.jpg">
     <meta property="og:type" content="website">
-    <link href="https://cdn.jsdelivr.net/gh/rastikerdar/vazirmatn@v33.003/Vazirmatn-font-face.css" rel="stylesheet" type="text/css" />
+
     <style>
+        /* تعریف متغیرهای رنگی برای حالت روشن (پیش‌فرض) */
+        :root {
+            --bg-color: #f4f7f6;
+            --text-color: #333;
+            --card-bg: #fff;
+            --header-bg: #fff;
+            --text-muted: #636e72;
+            --shadow: 0 5px 15px rgba(0,0,0,0.05);
+            --border-color: #eee;
+        }
+
+        /* تعریف متغیرهای رنگی برای حالت تاریک (Dark Mode) */
+        [data-theme="dark"] {
+            --bg-color: #1a1a2e;      /* پس‌زمینه سرمه‌ای تیره */
+            --text-color: #e0e0e0;    /* متن روشن */
+            --card-bg: #16213e;       /* پس‌زمینه کارت‌ها */
+            --header-bg: #16213e;
+            --text-muted: #a0a0a0;
+            --shadow: 0 5px 15px rgba(0,0,0,0.3);
+            --border-color: #2a3b5c;
+        }
+
         * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Vazirmatn', sans-serif; }
-        body { background-color: #f4f7f6; color: #333; line-height: 1.6; }
-        header { background: #fff; padding: 15px 20px; box-shadow: 0 2px 10px rgba(0,0,0,0.05); display: flex; justify-content: space-between; align-items: center; position: sticky; top: 0; z-index: 100; }
+        
+        body { 
+            background-color: var(--bg-color); 
+            color: var(--text-color); 
+            line-height: 1.6; 
+            transition: background-color 0.3s, color 0.3s; /* انیمیشن نرم برای تغییر رنگ */
+        }
+        
+        header { background: var(--header-bg); padding: 15px 20px; box-shadow: var(--shadow); display: flex; justify-content: space-between; align-items: center; position: sticky; top: 0; z-index: 100; transition: background-color 0.3s; }
         .logo { font-size: 22px; font-weight: 800; color: #6c5ce7; display: flex; align-items: center; gap: 8px; }
+        
+        /* دکمه تغییر تم */
+        .theme-toggle { background: none; border: none; font-size: 24px; cursor: pointer; transition: transform 0.3s; }
+        .theme-toggle:hover { transform: scale(1.1); }
+
         .hero { background: linear-gradient(135deg, #a29bfe 0%, #6c5ce7 100%); color: #fff; padding: 60px 20px; text-align: center; border-bottom-left-radius: 30px; border-bottom-right-radius: 30px; margin-bottom: 40px; box-shadow: 0 10px 20px rgba(108, 92, 231, 0.2); }
         .hero h1 { font-size: 28px; margin-bottom: 15px; }
         .hero p { font-size: 16px; opacity: 0.9; }
+        
         .container { max-width: 800px; margin: 0 auto; padding: 0 20px; }
-        .section-title { text-align: center; font-size: 24px; margin-bottom: 30px; color: #2d3436; position: relative; }
+        .section-title { text-align: center; font-size: 24px; margin-bottom: 30px; color: var(--text-color); position: relative; }
         .section-title::after { content: ''; width: 60px; height: 4px; background: #6c5ce7; display: block; margin: 10px auto 0; border-radius: 2px; }
+        
         .cards-wrapper { display: flex; flex-wrap: wrap; gap: 20px; justify-content: center; margin-bottom: 50px; }
-        .card { background: #fff; border-radius: 20px; padding: 30px 20px; flex: 1 1 300px; text-align: center; box-shadow: 0 5px 15px rgba(0,0,0,0.05); transition: transform 0.3s; border: 1px solid #eee; position: relative; overflow: hidden; }
+        .card { background: var(--card-bg); border-radius: 20px; padding: 30px 20px; flex: 1 1 300px; text-align: center; box-shadow: var(--shadow); transition: transform 0.3s, background-color 0.3s; border: 1px solid var(--border-color); position: relative; overflow: hidden; }
         .card:hover { transform: translateY(-5px); box-shadow: 0 10px 25px rgba(0,0,0,0.1); }
         .card-icon { font-size: 45px; margin-bottom: 15px; }
-        .card h3 { font-size: 20px; margin-bottom: 10px; color: #2d3436; }
-        .card p { font-size: 14px; color: #636e72; margin-bottom: 15px; min-height: 40px; }
+        .card h3 { font-size: 20px; margin-bottom: 10px; color: var(--text-color); }
+        .card p { font-size: 14px; color: var(--text-muted); margin-bottom: 15px; min-height: 40px; }
         .price { font-size: 22px; font-weight: bold; color: #00b894; margin-bottom: 5px; }
         .price-note { display: block; font-size: 12px; color: #e17055; margin-bottom: 15px; font-weight: bold; }
+        
         .btn { display: inline-block; width: 100%; padding: 12px; background: #6c5ce7; color: #fff; text-decoration: none; border-radius: 12px; font-weight: bold; transition: background 0.3s; border: none; cursor: pointer; font-size: 16px; }
         .btn:hover { background: #5a4bcf; }
-        .about-box, .support-box { background: #fff; border-radius: 20px; padding: 30px; margin-bottom: 40px; box-shadow: 0 5px 15px rgba(0,0,0,0.05); }
+        
+        .about-box, .support-box { background: var(--card-bg); border-radius: 20px; padding: 30px; margin-bottom: 40px; box-shadow: var(--shadow); transition: background-color 0.3s; border: 1px solid var(--border-color); }
         .support-links { display: flex; flex-direction: column; gap: 10px; margin-top: 15px; }
-        .support-item { display: flex; align-items: center; gap: 10px; background: #f8f9fa; padding: 12px 15px; border-radius: 10px; text-decoration: none; color: #2d3436; font-weight: bold; transition: background 0.2s; }
-        .support-item:hover { background: #e9ecef; }
+        .support-item { display: flex; align-items: center; gap: 10px; background: var(--bg-color); padding: 12px 15px; border-radius: 10px; text-decoration: none; color: var(--text-color); font-weight: bold; transition: background 0.2s; }
+        .support-item:hover { background: var(--border-color); }
+        
         footer { text-align: center; padding: 20px; background: #2d3436; color: #dfe6e9; font-size: 13px; border-top-left-radius: 30px; border-top-right-radius: 30px; }
+        
         @media (max-width: 600px) { .hero h1 { font-size: 22px; } .card { flex: 1 1 100%; } }
     </style>
+
+    <!-- کد تایید گوگل شما -->
+    <meta name="google-site-verification" content="PsGFicwlm8Y_eb_uEx8ZZiYsIm8dShp16SRsou5nK4o" />
 </head>
 <body>
     <header>
         <div class="logo">🚀 سایت ساز</div>
+        <button id="theme-toggle" class="theme-toggle" title="تغییر حالت روشن/تاریک">🌙</button>
     </header>
+    
     <div class="hero">
         <h1>آینده کسب‌وکارت رو با ما بساز! 💻</h1>
         <p>طراحی انواع سایت‌های فروشگاهی و شخصی با بهترین کیفیت و قیمت</p>
     </div>
+    
     <div class="container">
         <h2 class="section-title">خدمات ما 🛍️</h2>
         <div class="cards-wrapper">
@@ -68,7 +115,8 @@
                 <a href="success.html" class="btn">☁️ خرید هاست</a>
             </div>
         </div>
-                <h2 class="section-title">چرا به ما اعتماد کنید؟ 🛡️</h2>
+
+        <h2 class="section-title">چرا به ما اعتماد کنید؟ 🛡️</h2>
         <div class="cards-wrapper" style="margin-bottom: 40px;">
             <div class="card" style="flex: 1 1 200px; padding: 20px;">
                 <div class="card-icon" style="font-size: 35px;">⚡</div>
@@ -86,10 +134,12 @@
                 <p style="font-size: 13px;">حتی بعد از تحویل سایت، در کنار شما هستیم.</p>
             </div>
         </div>
+
         <h2 class="section-title">درباره ما 🤝</h2>
         <div class="about-box">
             <p>ما در <strong>سایت ساز</strong> با سال‌ها تجربه در زمینه طراحی وب و میزبانی، آماده‌ایم تا ایده‌های شما را به واقعیت تبدیل کنیم. هدف ما ارائه بهترین کیفیت با مناسب‌ترین قیمت و پشتیبانی واقعی است. اگر به دنبال یک شروع قوی در دنیای وب هستید، ما کنار شما هستیم! ✨</p>
         </div>
+        
         <h2 class="section-title">پشتیبانی 📞</h2>
         <div class="support-box">
             <p>برای سفارش، مشاوره یا پیگیری مشکلات، از طریق آیدی‌های زیر با ما در ارتباط باشید:</p>
@@ -100,6 +150,35 @@
             </div>
         </div>
     </div>
+    
     <footer><p>تمامی حقوق برای سایت ساز محفوظ است © ۲۰۲۴</p></footer>
+
+    <!-- کدهای جاوا اسکریپت برای عملکرد حالت تاریک -->
+    <script>
+        const themeToggleBtn = document.getElementById('theme-toggle');
+        const currentTheme = localStorage.getItem('theme');
+
+        // چک کردن اینکه قبلا چه حالتی انتخاب شده
+        if (currentTheme) {
+            document.documentElement.setAttribute('data-theme', currentTheme);
+            if (currentTheme === 'dark') {
+                themeToggleBtn.textContent = '☀️';
+            }
+        }
+
+        // عملکرد دکمه تغییر حالت
+        themeToggleBtn.addEventListener('click', () => {
+            let theme = document.documentElement.getAttribute('data-theme');
+            if (theme === 'dark') {
+                document.documentElement.setAttribute('data-theme', 'light');
+                localStorage.setItem('theme', 'light');
+                themeToggleBtn.textContent = '🌙';
+            } else {
+                document.documentElement.setAttribute('data-theme', 'dark');
+                localStorage.setItem('theme', 'dark');
+                themeToggleBtn.textContent = '☀️';
+            }
+        });
+    </script>
 </body>
 </html>
