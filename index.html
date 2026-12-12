@@ -6,7 +6,7 @@
     <title>سایت ساز | بهترین سرویس طراحی سایت و هاست</title>
     <link href="https://cdn.jsdelivr.net/gh/rastikerdar/vazirmatn@v33.003/Vazirmatn-font-face.css" rel="stylesheet" type="text/css" />
     
-    <!-- کدهای عکس پیش‌نمایش برای تلگرام و شبکه‌های اجتماعی -->
+    <!-- کدهای عکس پیش‌نمایش و شبکه‌های اجتماعی -->
     <meta property="og:title" content="سایت ساز | بهترین سرویس طراحی سایت و هاست">
     <meta property="og:description" content="طراحی انواع سایت‌های فروشگاهی و شخصی با بهترین کیفیت و قیمت">
     <meta property="og:image" content="https://sitesaz277-source.github.io/preview.jpg">
@@ -39,61 +39,114 @@
         * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Vazirmatn', sans-serif; }
         
         body { background-color: var(--bg-color); color: var(--text-color); line-height: 1.6; transition: background-color 0.3s, color 0.3s; overflow-x: hidden; }
+
+        /* ۱. صفحه لودینگ (Preloader) */
+        #preloader {
+            position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+            background-color: #1a1a2e; z-index: 99999;
+            display: flex; flex-direction: column; justify-content: center; align-items: center;
+            transition: opacity 0.5s ease, visibility 0.5s ease;
+        }
+        .loader-ring { width: 60px; height: 60px; border: 5px solid rgba(108, 92, 231, 0.3); border-top-color: #6c5ce7; border-radius: 50%; animation: spin 1s linear infinite; margin-bottom: 20px; }
+        .loader-text { color: #fff; font-size: 16px; font-weight: bold; letter-spacing: 2px; animation: pulse 1.5s infinite; }
+        @keyframes spin { to { transform: rotate(360deg); } }
+        @keyframes pulse { 0%, 100% { opacity: 1; } 50% { opacity: 0.5; } }
+
+        /* هدر و منو */
         header { background: var(--header-bg); padding: 15px 20px; box-shadow: var(--shadow); display: flex; justify-content: space-between; align-items: center; position: sticky; top: 0; z-index: 100; transition: background-color 0.3s; }
         .logo { font-size: 22px; font-weight: 800; color: #6c5ce7; display: flex; align-items: center; gap: 8px; }
         .theme-toggle { background: none; border: none; font-size: 24px; cursor: pointer; transition: transform 0.3s; }
         .theme-toggle:hover { transform: scale(1.1); }
 
-        /* انیمیشن اسکرول */
+        /* هیرو (Hero) با افکت ذرات */
+        .hero { position: relative; background: linear-gradient(135deg, #a29bfe 0%, #6c5ce7 100%); color: #fff; padding: 80px 20px; text-align: center; border-bottom-left-radius: 30px; border-bottom-right-radius: 30px; margin-bottom: 40px; box-shadow: 0 10px 20px rgba(108, 92, 231, 0.2); overflow: hidden; }
+        #particles-js { position: absolute; top: 0; left: 0; width: 100%; height: 100%; z-index: 1; }
+        .hero-content { position: relative; z-index: 2; }
+        .hero h1 { font-size: 28px; margin-bottom: 15px; min-height: 45px; }
+        .hero p { font-size: 16px; opacity: 0.9; }
+
+        /* انیمیشن اسکرول (Reveal) */
         .reveal { opacity: 0; transform: translateY(40px); transition: all 0.8s ease-out; }
         .reveal.active { opacity: 1; transform: translateY(0); }
 
-        .hero { background: linear-gradient(135deg, #a29bfe 0%, #6c5ce7 100%); color: #fff; padding: 60px 20px; text-align: center; border-bottom-left-radius: 30px; border-bottom-right-radius: 30px; margin-bottom: 40px; box-shadow: 0 10px 20px rgba(108, 92, 231, 0.2); }
-        .hero h1 { font-size: 28px; margin-bottom: 15px; }
-        .hero p { font-size: 16px; opacity: 0.9; }
-        
+        /* کارت‌ها با افکت سه‌بعدی */
         .container { max-width: 800px; margin: 0 auto; padding: 0 20px; }
         .section-title { text-align: center; font-size: 24px; margin-bottom: 30px; color: var(--text-color); position: relative; }
         .section-title::after { content: ''; width: 60px; height: 4px; background: #6c5ce7; display: block; margin: 10px auto 0; border-radius: 2px; }
         
         .cards-wrapper { display: flex; flex-wrap: wrap; gap: 20px; justify-content: center; margin-bottom: 50px; }
-        .card { background: var(--card-bg); border-radius: 20px; padding: 30px 20px; flex: 1 1 300px; text-align: center; box-shadow: var(--shadow); transition: transform 0.3s, background-color 0.3s, box-shadow 0.3s; border: 1px solid var(--border-color); position: relative; overflow: hidden; }
-        .card:hover { transform: translateY(-8px); box-shadow: 0 15px 30px rgba(0,0,0,0.1); }
-        .card-icon { font-size: 45px; margin-bottom: 15px; }
-        .card h3 { font-size: 20px; margin-bottom: 10px; color: var(--text-color); }
-        .card p { font-size: 14px; color: var(--text-muted); margin-bottom: 15px; min-height: 40px; }
+        
+        .card { 
+            background: var(--card-bg); 
+            border-radius: 20px; 
+            padding: 30px 20px; 
+            flex: 1 1 300px; 
+            text-align: center; 
+            box-shadow: var(--shadow); 
+            border: 1px solid var(--border-color); 
+            position: relative; 
+            overflow: hidden; 
+            transition: box-shadow 0.3s ease, background-color 0.3s; 
+            transform-style: preserve-3d;
+        }
+        .card:hover { box-shadow: 0 15px 35px rgba(108, 92, 231, 0.2); }
+        .card-icon { font-size: 45px; margin-bottom: 15px; transform: translateZ(30px); }
+        .card h3 { font-size: 20px; margin-bottom: 10px; color: var(--text-color); transform: translateZ(20px); }
+        .card p { font-size: 14px; color: var(--text-muted); margin-bottom: 15px; min-height: 40px; transform: translateZ(10px); }
         .price { font-size: 22px; font-weight: bold; color: #00b894; margin-bottom: 5px; }
         .price-note { display: block; font-size: 12px; color: #e17055; margin-bottom: 15px; font-weight: bold; }
+        .btn { display: inline-block; width: 100%; padding: 12px; background: #6c5ce7; color: #fff; text-decoration: none; border-radius: 12px; font-weight: bold; transition: background 0.3s; border: none; cursor: pointer; font-size: 16px; transform: translateZ(15px); }
+        .btn:hover { background: #5a4bcf; }
         
-        .btn { display: inline-block; width: 100%; padding: 12px; background: #6c5ce7; color: #fff; text-decoration: none; border-radius: 12px; font-weight: bold; transition: background 0.3s, transform 0.2s; border: none; cursor: pointer; font-size: 16px; }
-        .btn:hover { background: #5a4bcf; transform: scale(1.02); }
-        
-        .about-box, .support-box { background: var(--card-bg); border-radius: 20px; padding: 30px; margin-bottom: 40px; box-shadow: var(--shadow); transition: background-color 0.3s; border: 1px solid var(--border-color); }
+        .about-box, .support-box { background: var(--card-bg); border-radius: 20px; padding: 30px; margin-bottom: 40px; box-shadow: var(--shadow); border: 1px solid var(--border-color); }
         .support-links { display: flex; flex-direction: column; gap: 10px; margin-top: 15px; }
         .support-item { display: flex; align-items: center; gap: 10px; background: var(--bg-color); padding: 12px 15px; border-radius: 10px; text-decoration: none; color: var(--text-color); font-weight: bold; transition: background 0.2s, transform 0.2s; }
         .support-item:hover { background: var(--border-color); transform: translateX(-5px); }
         
         footer { text-align: center; padding: 20px; background: #2d3436; color: #dfe6e9; font-size: 13px; border-top-left-radius: 30px; border-top-right-radius: 30px; }
-        
-        @media (max-width: 600px) { .hero h1 { font-size: 22px; } .card { flex: 1 1 100%; } }
+
+        /* ۳. دکمه شناور پشتیبانی */
+        .floating-telegram {
+            position: fixed; bottom: 30px; left: 30px;
+            background: #0088cc; color: white; width: 60px; height: 60px;
+            border-radius: 50%; display: flex; justify-content: center; align-items: center;
+            font-size: 30px; text-decoration: none; box-shadow: 0 4px 15px rgba(0, 136, 204, 0.4);
+            z-index: 1000; transition: transform 0.3s, background 0.3s;
+            animation: floatAnim 3s ease-in-out infinite;
+        }
+        .floating-telegram:hover { transform: scale(1.1); background: #0099e6; }
+        @keyframes floatAnim { 0% { transform: translateY(0); } 50% { transform: translateY(-10px); } 100% { transform: translateY(0); } }
+
+        @media (max-width: 600px) { .hero h1 { font-size: 22px; } .card { flex: 1 1 100%; } .floating-telegram { bottom: 20px; left: 20px; width: 50px; height: 50px; font-size: 25px; } }
     </style>
 </head>
 <body>
+
+    <!-- ۱. صفحه لودینگ -->
+    <div id="preloader">
+        <div class="loader-ring"></div>
+        <div class="loader-text">سایت ساز</div>
+    </div>
+
     <header>
         <div class="logo">🚀 سایت ساز</div>
         <button id="theme-toggle" class="theme-toggle" title="تغییر حالت روشن/تاریک">🌙</button>
     </header>
     
-    <div class="hero reveal">
-        <h1>آینده کسب‌وکارت رو با ما بساز! 💻</h1>
-        <p>طراحی انواع سایت‌های فروشگاهی و شخصی با بهترین کیفیت و قیمت</p>
+    <!-- هیرو با ذرات شناور و افکت تایپ -->
+    <div class="hero">
+        <canvas id="particles-js"></canvas>
+        <div class="hero-content">
+            <h1><span id="typewriter"></span><span class="cursor">|</span></h1>
+            <p>طراحی انواع سایت‌های فروشگاهی و شخصی با بهترین کیفیت و قیمت</p>
+        </div>
     </div>
     
     <div class="container">
         <!-- خدمات -->
         <h2 class="section-title reveal">خدمات ما 🛍️</h2>
         <div class="cards-wrapper reveal">
-            <div class="card">
+            <div class="card tilt">
                 <div class="card-icon">🌐</div>
                 <h3>خرید انواع سایت</h3>
                 <p>سایت آنلاین شاپ، شرکتی، شخصی، خبری و... به همراه پنل مدیریت اختصاصی</p>
@@ -101,7 +154,7 @@
                 <span class="price-note">⚠️ اگر سایت پیشرفته‌تری می‌خواهید، نیاز به بودجه بیشتری است.</span>
                 <a href="success.html" class="btn">🛒 خرید سایت</a>
             </div>
-            <div class="card">
+            <div class="card tilt">
                 <div class="card-icon">☁️</div>
                 <h3>خرید هاست پرسرعت</h3>
                 <p>هاست پرسرعت و امن با پشتیبانی ۲۴ ساعته، مناسب برای تمامی سایت‌ها</p>
@@ -114,21 +167,21 @@
         <!-- نمونه کارها -->
         <h2 class="section-title reveal">نمونه کارهای ما 💼</h2>
         <div class="cards-wrapper reveal" style="margin-bottom: 50px;">
-            <div class="card" style="flex: 1 1 250px; padding: 0; overflow: hidden; cursor: pointer;">
+            <div class="card tilt" style="flex: 1 1 250px; padding: 0; overflow: hidden; cursor: pointer;">
                 <img src="work1.png" alt="سایت فروشگاهی" style="width: 100%; height: 180px; object-fit: cover;">
                 <div style="padding: 15px;">
                     <h3 style="font-size: 16px; margin-bottom: 5px;">سایت فروشگاهی</h3>
                     <p style="font-size: 12px; color: var(--text-muted);">طراحی مدرن و واکنش‌گرا</p>
                 </div>
             </div>
-            <div class="card" style="flex: 1 1 250px; padding: 0; overflow: hidden; cursor: pointer;">
+            <div class="card tilt" style="flex: 1 1 250px; padding: 0; overflow: hidden; cursor: pointer;">
                 <img src="work2.png" alt="سایت شرکتی" style="width: 100%; height: 180px; object-fit: cover;">
                 <div style="padding: 15px;">
                     <h3 style="font-size: 16px; margin-bottom: 5px;">سایت شرکتی</h3>
                     <p style="font-size: 12px; color: var(--text-muted);">نمایش حرفه‌ای خدمات</p>
                 </div>
             </div>
-            <div class="card" style="flex: 1 1 250px; padding: 0; overflow: hidden; cursor: pointer;">
+            <div class="card tilt" style="flex: 1 1 250px; padding: 0; overflow: hidden; cursor: pointer;">
                 <img src="work3.png" alt="سایت شخصی" style="width: 100%; height: 180px; object-fit: cover;">
                 <div style="padding: 15px;">
                     <h3 style="font-size: 16px; margin-bottom: 5px;">سایت شخصی</h3>
@@ -140,17 +193,17 @@
         <!-- اعتمادسازی -->
         <h2 class="section-title reveal">چرا به ما اعتماد کنید؟ 🛡️</h2>
         <div class="cards-wrapper reveal" style="margin-bottom: 40px;">
-            <div class="card" style="flex: 1 1 200px; padding: 20px;">
+            <div class="card tilt" style="flex: 1 1 200px; padding: 20px;">
                 <div class="card-icon" style="font-size: 35px;">⚡</div>
                 <h3 style="font-size: 16px;">تحویل فوری</h3>
                 <p style="font-size: 13px;">سایت شما بلافاصله بعد از تایید پرداخت تحویل داده می‌شود.</p>
             </div>
-            <div class="card" style="flex: 1 1 200px; padding: 20px;">
+            <div class="card tilt" style="flex: 1 1 200px; padding: 20px;">
                 <div class="card-icon" style="font-size: 35px;">🔒</div>
                 <h3 style="font-size: 16px;">پرداخت امن</h3>
                 <p style="font-size: 13px;">تمامی تراکنش‌ها با بالاترین سطح امنیت انجام می‌شود.</p>
             </div>
-            <div class="card" style="flex: 1 1 200px; padding: 20px;">
+            <div class="card tilt" style="flex: 1 1 200px; padding: 20px;">
                 <div class="card-icon" style="font-size: 35px;">🤝</div>
                 <h3 style="font-size: 16px;">پشتیبانی ۲۴ ساعته</h3>
                 <p style="font-size: 13px;">حتی بعد از تحویل سایت، در کنار شما هستیم.</p>
@@ -177,19 +230,25 @@
     
     <footer><p>تمامی حقوق برای سایت ساز محفوظ است © ۲۰۲۴</p></footer>
 
+    <!-- ۳. دکمه شناور تلگرام -->
+    <a href="https://t.me/site_saz1" class="floating-telegram" target="_blank" title="ارتباط در تلگرام">✈️</a>
+
     <!-- اسکریپت‌ها -->
     <script>
-        // ۱. کدهای دارک مود
+        // ۱. لودینگ اولیه
+        window.addEventListener('load', () => {
+            const preloader = document.getElementById('preloader');
+            preloader.style.opacity = '0';
+            setTimeout(() => { preloader.style.display = 'none'; }, 500);
+        });
+
+        // ۲. تم تاریک
         const themeToggleBtn = document.getElementById('theme-toggle');
         const currentTheme = localStorage.getItem('theme');
-
         if (currentTheme) {
             document.documentElement.setAttribute('data-theme', currentTheme);
-            if (currentTheme === 'dark') {
-                themeToggleBtn.textContent = '☀️';
-            }
+            if (currentTheme === 'dark') themeToggleBtn.textContent = '☀️';
         }
-
         themeToggleBtn.addEventListener('click', () => {
             let theme = document.documentElement.getAttribute('data-theme');
             if (theme === 'dark') {
@@ -203,20 +262,91 @@
             }
         });
 
-        // ۲. کدهای انیمیشن اسکرول
+        // ۳. افکت تایپ (Typewriter)
+        const texts = ["آینده کسب‌وکارت رو با ما بساز! 💻", "سایتت رو حرفه‌ای و مدرن کن! 🚀", "با ما آنلاین شو! ✨"];
+        let count = 0, index = 0, currentText = '', letter = '';
+        (function type() {
+            if (count === texts.length) count = 0;
+            currentText = texts[count];
+            letter = currentText.slice(0, ++index);
+            document.getElementById('typewriter').textContent = letter;
+            if (letter.length === currentText.length) {
+                count++;
+                index = 0;
+                setTimeout(type, 2000);
+            } else {
+                setTimeout(type, 100);
+            }
+        })();
+
+        // ۴. ذرات شناور در هدر (Canvas Particles)
+        const canvas = document.getElementById('particles-js');
+        const ctx = canvas.getContext('2d');
+        let particlesArray = [];
+        canvas.width = window.innerWidth;
+        canvas.height = document.querySelector('.hero').offsetHeight;
+
+        class Particle {
+            constructor() {
+                this.x = Math.random() * canvas.width;
+                this.y = canvas.height;
+                this.size = Math.random() * 3 + 1;
+                this.speedY = Math.random() * 1.5 + 0.5;
+                this.speedX = (Math.random() - 0.5) * 0.5;
+                this.opacity = Math.random() * 0.5 + 0.2;
+            }
+            update() {
+                this.y -= this.speedY;
+                this.x += this.speedX;
+                if (this.y < 0) {
+                    this.y = canvas.height;
+                    this.x = Math.random() * canvas.width;
+                }
+            }
+            draw() {
+                ctx.fillStyle = `rgba(255, 255, 255, ${this.opacity})`;
+                ctx.beginPath();
+                ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2);
+                ctx.fill();
+            }
+        }
+        for (let i = 0; i < 50; i++) particlesArray.push(new Particle());
+        function animateParticles() {
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+            particlesArray.forEach(p => { p.update(); p.draw(); });
+            requestAnimationFrame(animateParticles);
+        }
+        animateParticles();
+
+        // ۵. افکت سه‌بعدی کارت‌ها (3D Tilt)
+        const cards = document.querySelectorAll('.tilt');
+        cards.forEach(card => {
+            card.addEventListener('mousemove', (e) => {
+                const rect = card.getBoundingClientRect();
+                const x = e.clientX - rect.left;
+                const y = e.clientY - rect.top;
+                const centerX = rect.width / 2;
+                const centerY = rect.height / 2;
+                const rotateX = ((y - centerY) / centerY) * -10;
+                const rotateY = ((x - centerX) / centerX) * 10;
+                card.style.transform = `perspective(1000px) rotateX(${rotateX}deg) rotateY(${rotateY}deg) scale3d(1.02, 1.02, 1.02)`;
+            });
+            card.addEventListener('mouseleave', () => {
+                card.style.transform = `perspective(1000px) rotateX(0deg) rotateY(0deg) scale3d(1, 1, 1)`;
+            });
+        });
+
+        // ۶. انیمیشن اسکرول
         function reveal() {
             var reveals = document.querySelectorAll(".reveal");
             for (var i = 0; i < reveals.length; i++) {
                 var windowHeight = window.innerHeight;
                 var elementTop = reveals[i].getBoundingClientRect().top;
-                var elementVisible = 100;
-                if (elementTop < windowHeight - elementVisible) {
-                    reveals[i].classList.add("active");
-                }
+                if (elementTop < windowHeight - 100) reveals[i].classList.add("active");
             }
         }
         window.addEventListener("scroll", reveal);
-        reveal(); // اجرای اولیه برای بخش‌هایی که در صفحه اول دیده می‌شوند
+        reveal();
     </script>
 </body>
 </html>
