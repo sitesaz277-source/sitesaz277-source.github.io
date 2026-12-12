@@ -6,47 +6,168 @@
     <title>پرداخت و دریافت کد | سایت ساز</title>
     <link href="https://cdn.jsdelivr.net/gh/rastikerdar/vazirmatn@v33.003/Vazirmatn-font-face.css" rel="stylesheet" type="text/css" />
     <style>
+        /* متغیرهای حالت روشن */
+        :root {
+            --bg-color: #f4f7f6;
+            --card-bg: #fff;
+            --text-color: #2d3436;
+            --text-muted: #636e72;
+            --border-color: #e1e5eb;
+            --shadow: 0 10px 30px rgba(0,0,0,0.1);
+            --code-bg: #fff3cd;
+            --code-text: #d63031;
+            --warning-bg: #ffeaa7;
+            --warning-text: #d63031;
+            --social-bg: #f4f7f6;
+        }
+
+        /* متغیرهای حالت تاریک */
+        [data-theme="dark"] {
+            --bg-color: #1a1a2e;
+            --card-bg: #16213e;
+            --text-color: #e0e0e0;
+            --text-muted: #a0a0a0;
+            --border-color: #2a3b5c;
+            --shadow: 0 10px 30px rgba(0,0,0,0.5);
+            --code-bg: #2c3e50;
+            --code-text: #f1c40f;
+            --warning-bg: #4a3b00;
+            --warning-text: #f1c40f;
+            --social-bg: #1a1a2e;
+        }
+
         * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Vazirmatn', sans-serif; }
-        body { background-color: #f4f7f6; display: flex; justify-content: center; align-items: center; min-height: 100vh; padding: 20px; }
-        .card { background: #fff; border-radius: 20px; padding: 30px 20px; max-width: 500px; width: 100%; text-align: center; box-shadow: 0 10px 30px rgba(0,0,0,0.1); }
-        .icon { font-size: 50px; margin-bottom: 10px; }
-        h1 { color: #2d3436; font-size: 20px; margin-bottom: 20px; font-weight: 800; }
         
-        /* بخش کارت به کارت */
-        .pay-box { background: #f8f9fa; border: 2px solid #e1e5eb; border-radius: 15px; padding: 20px; margin-bottom: 20px; position: relative; }
-        .pay-box h3 { font-size: 14px; color: #636e72; margin-bottom: 15px; }
-        .card-number { font-size: 22px; font-weight: bold; color: #2d3436; direction: ltr; letter-spacing: 2px; margin: 10px 0; background: #fff; padding: 10px; border-radius: 8px; border: 1px dashed #b2bec3; cursor: copy; }
-        .bank-name { font-size: 12px; color: #b2bec3; }
+        body { 
+            background-color: var(--bg-color); 
+            color: var(--text-color); 
+            display: flex; 
+            justify-content: center; 
+            align-items: center; 
+            min-height: 100vh; 
+            padding: 20px; 
+            transition: background-color 0.3s, color 0.3s;
+        }
+        
+        .card { 
+            background: var(--card-bg); 
+            border-radius: 20px; 
+            padding: 30px 20px; 
+            max-width: 500px; 
+            width: 100%; 
+            text-align: center; 
+            box-shadow: var(--shadow); 
+            position: relative;
+            transition: background-color 0.3s;
+        }
+
+        /* دکمه تغییر تم */
+        .theme-toggle { 
+            position: absolute; 
+            top: 15px; 
+            left: 15px; 
+            background: none; 
+            border: none; 
+            font-size: 20px; 
+            cursor: pointer; 
+            transition: transform 0.3s;
+        }
+        .theme-toggle:hover { transform: scale(1.1); }
+
+        .icon { font-size: 50px; margin-bottom: 10px; }
+        h1 { color: var(--text-color); font-size: 20px; margin-bottom: 20px; font-weight: 800; }
+        
+        .pay-box { 
+            background: var(--bg-color); 
+            border: 2px solid var(--border-color); 
+            border-radius: 15px; 
+            padding: 20px; 
+            margin-bottom: 20px; 
+            position: relative; 
+            transition: background-color 0.3s;
+        }
+        .pay-box h3 { font-size: 14px; color: var(--text-muted); margin-bottom: 15px; }
+        
+        .card-number { 
+            font-size: 22px; 
+            font-weight: bold; 
+            color: var(--text-color); 
+            direction: ltr; 
+            letter-spacing: 2px; 
+            margin: 10px 0; 
+            background: var(--card-bg); 
+            padding: 10px; 
+            border-radius: 8px; 
+            border: 1px dashed var(--border-color); 
+            cursor: copy; 
+            transition: background-color 0.3s;
+        }
+        .bank-name { font-size: 12px; color: var(--text-muted); }
         .secure-badge { position: absolute; top: -10px; right: 20px; background: #00b894; color: #fff; font-size: 10px; padding: 3px 10px; border-radius: 10px; font-weight: bold; }
 
-        /* کد مشتری */
-        .customer-code-box { background: #fff3cd; border: 2px dashed #ffc107; border-radius: 15px; padding: 15px; margin: 20px 0; }
-        .customer-code { font-size: 35px; font-weight: 900; color: #d63031; letter-spacing: 5px; }
-        .warning-text { background: #ffeaa7; color: #d63031; padding: 10px; border-radius: 10px; font-size: 12px; margin-top: 10px; text-align: right; font-weight: bold; }
+        .customer-code-box { 
+            background: var(--code-bg); 
+            border: 2px dashed #ffc107; 
+            border-radius: 15px; 
+            padding: 15px; 
+            margin: 20px 0; 
+            transition: background-color 0.3s;
+        }
+        .customer-code { font-size: 35px; font-weight: 900; color: var(--code-text); letter-spacing: 5px; }
+        .warning-text { 
+            background: var(--warning-bg); 
+            color: var(--warning-text); 
+            padding: 10px; 
+            border-radius: 10px; 
+            font-size: 12px; 
+            margin-top: 10px; 
+            text-align: right; 
+            font-weight: bold; 
+            transition: background-color 0.3s;
+        }
 
-        /* دکمه پرداخت اینترنتی */
-        .online-pay-btn { display: block; width: 100%; background: #0984e3; color: #fff; padding: 15px; border-radius: 12px; text-decoration: none; font-weight: bold; font-size: 16px; margin-bottom: 15px; transition: 0.3s; box-shadow: 0 4px 15px rgba(9, 132, 227, 0.3); }
+        .online-pay-btn { 
+            display: block; 
+            width: 100%; 
+            background: #0984e3; 
+            color: #fff; 
+            padding: 15px; 
+            border-radius: 12px; 
+            text-decoration: none; 
+            font-weight: bold; 
+            font-size: 16px; 
+            margin-bottom: 15px; 
+            transition: 0.3s; 
+            box-shadow: 0 4px 15px rgba(9, 132, 227, 0.3); 
+        }
         .online-pay-btn:hover { background: #74b9ff; transform: translateY(-2px); }
-        .online-pay-text { font-size: 11px; color: #636e72; margin-top: 5px; display: block; margin-bottom: 20px;}
+        .online-pay-text { font-size: 11px; color: var(--text-muted); margin-top: 5px; display: block; margin-bottom: 20px;}
 
-        /* پشتیبانی */
-        .social-links { background: #f4f7f6; border-radius: 15px; padding: 15px; text-align: right; font-size: 13px; }
-        .social-links h3 { margin-bottom: 10px; color: #2d3436; font-size: 14px; text-align: center;}
-        .social-links a { display: inline-block; margin: 5px; color: #6c5ce7; text-decoration: none; font-weight: bold; background: #fff; padding: 8px 12px; border-radius: 8px; border: 1px solid #dfe6e9; }
+        .social-links { 
+            background: var(--social-bg); 
+            border-radius: 15px; 
+            padding: 15px; 
+            text-align: right; 
+            font-size: 13px; 
+            transition: background-color 0.3s;
+        }
+        .social-links h3 { margin-bottom: 10px; color: var(--text-color); font-size: 14px; text-align: center;}
+        .social-links a { display: inline-block; margin: 5px; color: #6c5ce7; text-decoration: none; font-weight: bold; background: var(--card-bg); padding: 8px 12px; border-radius: 8px; border: 1px solid var(--border-color); }
         
-        .btn-back { display: inline-block; margin-top: 20px; color: #636e72; text-decoration: none; font-weight: bold; font-size: 13px; }
+        .btn-back { display: inline-block; margin-top: 20px; color: var(--text-muted); text-decoration: none; font-weight: bold; font-size: 13px; }
     </style>
 </head>
 <body>
     <div class="card">
+        <!-- دکمه تغییر تم در صفحه پرداخت -->
+        <button id="theme-toggle" class="theme-toggle" title="تغییر حالت روشن/تاریک">🌙</button>
+
         <div class="icon">🛒</div>
         <h1>تکمیل سفارش و پرداخت</h1>
         
-        <!-- بخش پرداخت اینترنتی -->
         <a href="https://t.me/site_saz1" class="online-pay-btn">💳 پرداخت اینترنتی (دریافت لینک)</a>
         <span class="online-pay-text">برای پرداخت امن اینترنتی، روی دکمه بالا بزنید تا لینک درگاه برای شما در تلگرام ارسال شود.</span>
 
-        <!-- بخش کارت به کارت -->
         <div class="pay-box">
             <div class="secure-badge">🔒 پرداخت امن</div>
             <h3>یا واریز مستقیم به شماره کارت:</h3>
@@ -55,7 +176,7 @@
         </div>
 
         <div class="customer-code-box">
-            <p style="font-size: 13px; color: #636e72; margin-bottom: 5px;">کد مشتری اختصاصی شما:</p>
+            <p style="font-size: 13px; color: var(--text-muted); margin-bottom: 5px;">کد مشتری اختصاصی شما:</p>
             <div class="customer-code" id="customerNum">...</div>
             <div class="warning-text">
                 ⚠️ <b>الزامی:</b> کد بالا را ذخیره کنید.<br>
@@ -74,6 +195,33 @@
     </div>
 
     <script>
+        // کدهای مربوط به تم تاریک
+        const themeToggleBtn = document.getElementById('theme-toggle');
+        const currentTheme = localStorage.getItem('theme');
+
+        // چک کردن تم ذخیره شده در مرورگر
+        if (currentTheme) {
+            document.documentElement.setAttribute('data-theme', currentTheme);
+            if (currentTheme === 'dark') {
+                themeToggleBtn.textContent = '☀️';
+            }
+        }
+
+        // دکمه تغییر تم
+        themeToggleBtn.addEventListener('click', () => {
+            let theme = document.documentElement.getAttribute('data-theme');
+            if (theme === 'dark') {
+                document.documentElement.setAttribute('data-theme', 'light');
+                localStorage.setItem('theme', 'light');
+                themeToggleBtn.textContent = '🌙';
+            } else {
+                document.documentElement.setAttribute('data-theme', 'dark');
+                localStorage.setItem('theme', 'dark');
+                themeToggleBtn.textContent = '☀️';
+            }
+        });
+
+        // کدهای مربوط به دریافت شماره مشتری از گوگل شیت
         document.addEventListener("DOMContentLoaded", () => {
             const API_URL = "https://script.google.com/macros/s/AKfycbx_I0vbFJ4Oq-d1DtFF2gWXZfXQnjSNB2epzVu3DM2OWqlK8kI4Yo952TzW5bDX4Vy3uQ/exec";
 
