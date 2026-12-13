@@ -9,40 +9,22 @@
     <link href="https://cdn.jsdelivr.net/gh/rastikerdar/vazirmatn@v33.003/Vazirmatn-font-face.css" rel="stylesheet" type="text/css" />
     <style>
         :root {
-            --bg-color: #f4f7f6;
-            --card-bg: #fff;
-            --text-color: #2d3436;
-            --text-muted: #636e72;
-            --border-color: #e1e5eb;
-            --shadow: 0 10px 30px rgba(0,0,0,0.1);
-            --code-bg: #fff3cd;
-            --code-text: #d63031;
-            --warning-bg: #ffeaa7;
-            --warning-text: #d63031;
-            --social-bg: #f4f7f6;
+            --bg-color: #f4f7f6; --card-bg: #fff; --text-color: #2d3436; --text-muted: #636e72;
+            --border-color: #e1e5eb; --shadow: 0 10px 30px rgba(0,0,0,0.1); --code-bg: #fff3cd;
+            --code-text: #d63031; --warning-bg: #ffeaa7; --warning-text: #d63031; --social-bg: #f4f7f6;
         }
 
         [data-theme="dark"] {
-            --bg-color: #1a1a2e;
-            --card-bg: #16213e;
-            --text-color: #e0e0e0;
-            --text-muted: #a0a0a0;
-            --border-color: #2a3b5c;
-            --shadow: 0 10px 30px rgba(0,0,0,0.5);
-            --code-bg: #2c3e50;
-            --code-text: #f1c40f;
-            --warning-bg: #4a3b00;
-            --warning-text: #f1c40f;
-            --social-bg: #1a1a2e;
+            --bg-color: #1a1a2e; --card-bg: #16213e; --text-color: #e0e0e0; --text-muted: #a0a0a0;
+            --border-color: #2a3b5c; --shadow: 0 10px 30px rgba(0,0,0,0.5); --code-bg: #2c3e50;
+            --code-text: #f1c40f; --warning-bg: #4a3b00; --warning-text: #f1c40f; --social-bg: #1a1a2e;
         }
 
         * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Vazirmatn', sans-serif; }
         html[lang="en"] * { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; }
-        
         body { background-color: var(--bg-color); color: var(--text-color); display: flex; justify-content: center; align-items: center; min-height: 100vh; padding: 20px; transition: background-color 0.3s, color 0.3s; }
         
         @keyframes fadeUp { from { opacity: 0; transform: translateY(30px); } to { opacity: 1; transform: translateY(0); } }
-        
         .card-container { background: var(--card-bg); border-radius: 20px; padding: 30px 20px; max-width: 500px; width: 100%; text-align: center; box-shadow: var(--shadow); position: relative; transition: background-color 0.3s; animation: fadeUp 0.6s ease-out; }
 
         .top-controls { position: absolute; top: 15px; left: 15px; display: flex; gap: 10px; }
@@ -95,7 +77,6 @@
         .social-links a { display: inline-block; margin: 5px; color: #6c5ce7; text-decoration: none; font-weight: bold; background: var(--card-bg); padding: 8px 12px; border-radius: 8px; border: 1px solid var(--border-color); transition: transform 0.2s; }
         .social-links a:hover { transform: translateY(-2px); }
 
-        /* استایل فرم تماس */
         .contact-box { display: flex; flex-direction: column; gap: 10px; margin-bottom: 20px; text-align: right;}
         .contact-box h3 { font-size: 16px; margin-bottom: 5px; color: var(--text-color); text-align: center;}
         .contact-box input, .contact-box textarea { width: 100%; padding: 12px; border-radius: 10px; border: 1px solid var(--border-color); background: var(--social-bg); color: var(--text-color); font-family: inherit; transition: border-color 0.3s; font-size: 13px;}
@@ -107,9 +88,7 @@
         .btn-back { display: inline-block; margin-top: 10px; color: var(--text-muted); text-decoration: none; font-weight: bold; font-size: 13px; transition: color 0.3s; }
         .btn-back:hover { color: #6c5ce7; }
 
-        @media (max-width: 600px) { 
-            .card-number-display { font-size: 20px; letter-spacing: 2px; }
-        }
+        @media (max-width: 600px) { .card-number-display { font-size: 20px; letter-spacing: 2px; } }
     </style>
 </head>
 <body>
@@ -152,7 +131,7 @@
 
         <div class="usdt-section">
             <h3 data-fa="💎 پرداخت ارزی (USDT - TRC20)" data-en="💎 Crypto Payment (USDT - TRC20)">💎 پرداخت ارزی (USDT - TRC20)</h3>
-            <div class="usdt-address" id="usdtWallet" title="Click to copy"> TKdQEPxYYRnR11AhbfdQzzkCCPGZPWXNBV </div>
+            <div class="usdt-address" id="usdtWallet" title="Click to copy">TKdQEPxYYRnR11AhbfdQzzkCCPGZPWXNBV</div>
             <p class="usdt-note" data-fa="لطفاً فقط از شبکه TRC20 استفاده کنید. پس از واریز، تصویر رسید را ارسال کنید." data-en="Please use TRC20 network only. After transfer, send the receipt.">لطفاً فقط از شبکه TRC20 استفاده کنید. پس از واریز، تصویر رسید را ارسال کنید.</p>
         </div>
 
@@ -171,13 +150,11 @@
             <a href="https://rubika.ir/site_saz1">🔵 <span data-fa="روبیکا" data-en="Rubika">روبیکا</span></a>
         </div>
 
-        <!-- فرم تماس جدید در صفحه پرداخت -->
         <div class="contact-box">
             <h3 data-fa="تماس مستقیم با ما 📩" data-en="Contact Us Directly 📩">تماس مستقیم با ما 📩</h3>
             <form action="https://api.web3forms.com/submit" method="POST" id="contactForm">
                 <input type="hidden" name="access_key" value="4e77c81b-4ffa-407b-a02e-f2c0a43d0b2d">
                 <input type="hidden" name="subject" value="پیام جدید از صفحه پرداخت سایت ساز">
-                <input type="hidden" name="from_name" value="Site Saz Payment">
                 <input type="text" name="name" placeholder="نام شما" data-fa-placeholder="نام شما" data-en-placeholder="Your Name" required style="margin-bottom: 10px;">
                 <input type="email" name="email" placeholder="ایمیل یا شماره تماس" data-fa-placeholder="ایمیل یا شماره تماس" data-en-placeholder="Email or Phone" required style="margin-bottom: 10px;">
                 <textarea name="message" rows="3" placeholder="پیام شما..." data-fa-placeholder="پیام شما..." data-en-placeholder="Your Message..." required style="margin-bottom: 10px;"></textarea>
@@ -220,8 +197,8 @@
         if (currentLang === 'en') { setLanguage('en'); } else { langToggleBtn.textContent = 'EN'; }
         langToggleBtn.addEventListener('click', () => { const newLang = document.documentElement.lang === 'fa' ? 'en' : 'fa'; setLanguage(newLang); });
 
-        // --- Order Details & Customer Code ---
-        document.addEventListener("DOMContentLoaded", () => {
+        // --- Order Details & Customer Code (با دریافت نرخ زنده دلار) ---
+        document.addEventListener("DOMContentLoaded", async () => {
             const urlParams = new URLSearchParams(window.location.search);
             const price = urlParams.get('price') || '120000';
             const title = urlParams.get('title') || 'خرید هاست';
@@ -229,8 +206,19 @@
             document.getElementById('orderTitle').textContent = title;
             document.getElementById('orderPrice').textContent = parseInt(price).toLocaleString('fa-IR') + ' تومان';
             
-            // قیمت دلاری در صفحه پرداخت
-            const marketRate = 600000;
+            // دریافت نرخ زنده دلار برای صفحه پرداخت
+            let marketRate = 600000;
+            try {
+                const response = await fetch('https://raw.githubusercontent.com/HosseinOdd/Navasan-API/main/data/fiat.json');
+                const data = await response.json();
+                const usdPriceInRial = data.fiat?.usd?.value || data.usd;
+                if (usdPriceInRial) {
+                    marketRate = Math.round(usdPriceInRial / 10);
+                }
+            } catch (error) {
+                console.log("نرخ آنلاین دریافت نشد، از نرخ پیش‌فرض استفاده می‌شود.");
+            }
+
             const usdPrice = (parseInt(price) / marketRate).toFixed(2);
             document.getElementById('orderPriceUsd').textContent = `~ $${usdPrice} USD`;
 
