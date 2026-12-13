@@ -5,15 +5,22 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>سایت ساز | بهترین سرویس طراحی سایت و هاست</title>
     
+    <!-- آیکون تب مرورگر -->
     <link rel="icon" type="image/jpeg" href="preview.jpg">
+    
+    <!-- فونت وزیرمتن -->
     <link href="https://cdn.jsdelivr.net/gh/rastikerdar/vazirmatn@v33.003/Vazirmatn-font-face.css" rel="stylesheet" type="text/css" />
+    
     <!-- آیکون‌های حرفه‌ای FontAwesome -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     
+    <!-- کدهای عکس پیش‌نمایش برای شبکه‌های اجتماعی -->
     <meta property="og:title" content="سایت ساز | بهترین سرویس طراحی سایت و هاست">
     <meta property="og:description" content="طراحی انواع سایت‌های فروشگاهی و شخصی با بهترین کیفیت و قیمت">
     <meta property="og:image" content="https://sitesaz277-source.github.io/preview.jpg">
     <meta property="og:type" content="website">
+
+    <!-- کد ثبت گوگل (دست نزن!) -->
     <meta name="google-site-verification" content="PsGFicwlm8Y_eb_uEx8ZZiYsIm8dShp16SRsou5nK4o" />
 
     <style>
@@ -249,7 +256,6 @@
             <p data-fa="ما در <strong>سایت ساز</strong> با سال‌ها تجربه در زمینه طراحی وب و میزبانی، آماده‌ایم تا ایده‌های شما را به واقعیت تبدیل کنیم. هدف ما ارائه بهترین کیفیت با مناسب‌ترین قیمت و پشتیبانی واقعی است. اگر به دنبال یک شروع قوی در دنیای وب هستید، ما کنار شما هستیم! ✨" data-en="At <strong>Site Saz</strong>, with years of experience in web design and hosting, we are ready to turn your ideas into reality. Our goal is to provide the best quality at the most reasonable price with real support. If you are looking for a strong start in the world of the web, we are by your side! ✨">ما در <strong>سایت ساز</strong> با سال‌ها تجربه در زمینه طراحی وب و میزبانی، آماده‌ایم تا ایده‌های شما را به واقعیت تبدیل کنیم. هدف ما ارائه بهترین کیفیت با مناسب‌ترین قیمت و پشتیبانی واقعی است. اگر به دنبال یک شروع قوی در دنیای وب هستید، ما کنار شما هستیم! ✨</p>
         </div>
         
-        <!-- بخش پشتیبانی با آیکون‌های حرفه‌ای -->
         <h2 class="section-title reveal" data-fa="پشتیبانی 📞" data-en="Support 📞">پشتیبانی 📞</h2>
         <div class="support-box reveal">
             <p data-fa="برای سفارش، مشاوره یا پیگیری مشکلات، از طریق آیدی‌های زیر با ما در ارتباط باشید:" data-en="For orders, consultation, or tracking issues, contact us via the following IDs:">برای سفارش، مشاوره یا پیگیری مشکلات، از طریق آیدی‌های زیر با ما در ارتباط باشید:</p>
@@ -266,12 +272,12 @@
             </div>
         </div>
 
-        <!-- فرم تماس داخلی -->
+        <!-- فرم تماس (کلید فعال شده) -->
         <h2 class="section-title reveal" data-fa="تماس مستقیم با ما 📩" data-en="Contact Us Directly 📩">تماس مستقیم با ما 📩</h2>
         <div class="contact-box reveal">
             <form action="https://api.web3forms.com/submit" method="POST" id="contactForm">
-                <!-- ⚠️ اینجا کلید خودت رو بذار -->
-                <input type="hidden" name="access_key" value="YOUR_ACCESS_KEY_HERE">
+                <!-- کلید اختصاصی شما -->
+                <input type="hidden" name="access_key" value="4e77c81b-4ffa-407b-a02e-f2c0a43d0b2d">
                 <input type="text" name="name" placeholder="نام شما" data-fa-placeholder="نام شما" data-en-placeholder="Your Name" required>
                 <input type="email" name="email" placeholder="ایمیل یا شماره تماس" data-fa-placeholder="ایمیل یا شماره تماس" data-en-placeholder="Email or Phone" required>
                 <textarea name="message" rows="4" placeholder="پیام شما..." data-fa-placeholder="پیام شما..." data-en-placeholder="Your Message..." required></textarea>
@@ -349,10 +355,10 @@
         }
         resetTypewriter();
 
-        // --- Live USD Price ---
+        // --- Live USD Price (Approximate) ---
         async function fetchUsdRate() {
             try {
-                const marketRate = 600000; // Approx Toman per USD
+                const marketRate = 600000; // Approximate Toman per USD
                 document.querySelectorAll('.usd-price').forEach(el => {
                     const irrPrice = parseFloat(el.getAttribute('data-irr'));
                     const usdPrice = (irrPrice / marketRate).toFixed(2);
