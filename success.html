@@ -5,9 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>پرداخت و دریافت کد | سایت ساز</title>
     
-    <!-- آیکون تب مرورگر (Favicon) -->
     <link rel="icon" type="image/jpeg" href="preview.jpg">
-
     <link href="https://cdn.jsdelivr.net/gh/rastikerdar/vazirmatn@v33.003/Vazirmatn-font-face.css" rel="stylesheet" type="text/css" />
     <style>
         :root {
@@ -52,6 +50,12 @@
         .icon { font-size: 50px; margin-bottom: 10px; }
         h1 { color: var(--text-color); font-size: 20px; margin-bottom: 20px; font-weight: 800; }
         
+        /* کادر خلاصه سفارش */
+        .order-summary { background: var(--social-bg); border-radius: 15px; padding: 15px; margin-bottom: 25px; border: 1px solid var(--border-color); display: flex; justify-content: space-between; align-items: center; }
+        .order-summary .title { font-size: 14px; color: var(--text-muted); font-weight: bold; }
+        .order-summary .price { font-size: 18px; color: #00b894; font-weight: 900; }
+
+        /* کارت بانکی */
         .bank-card-wrapper { perspective: 1000px; margin-bottom: 25px; }
         .bank-card { background: linear-gradient(135deg, #2c3e50, #000000); border-radius: 20px; padding: 25px 20px; color: #fff; box-shadow: 0 15px 30px rgba(0,0,0,0.3); position: relative; overflow: hidden; text-align: left; direction: ltr; transition: transform 0.3s; }
         .bank-card:hover { transform: rotateY(5deg) rotateX(5deg); }
@@ -61,31 +65,30 @@
         .bank-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 25px; }
         .bank-chip { width: 45px; height: 35px; background: linear-gradient(135deg, #f1c40f, #f39c12); border-radius: 8px; position: relative; }
         .bank-chip::after { content: ''; position: absolute; top: 50%; left: 10%; width: 80%; height: 1px; background: rgba(0,0,0,0.3); box-shadow: 0 5px 0 rgba(0,0,0,0.3), 0 -5px 0 rgba(0,0,0,0.3); }
-        
         .bank-logo { font-size: 18px; font-weight: bold; font-style: italic; letter-spacing: 1px; }
-        
         .card-number-display { font-size: 24px; font-weight: 600; letter-spacing: 3px; font-family: monospace; margin-bottom: 25px; text-shadow: 1px 1px 2px rgba(0,0,0,0.5); cursor: copy; }
-        
         .bank-footer { display: flex; justify-content: space-between; font-size: 12px; opacity: 0.8; text-transform: uppercase; }
         .bank-name-text { font-size: 14px; }
 
+        /* دکمه‌های پرداخت اینترنتی */
+        .online-payment-section { margin-bottom: 25px; text-align: right; }
+        .online-payment-section h3 { font-size: 14px; color: var(--text-color); margin-bottom: 10px; text-align: center; }
+        .payment-btn { display: flex; justify-content: center; align-items: center; gap: 10px; width: 100%; padding: 12px; border-radius: 12px; text-decoration: none; font-weight: bold; font-size: 14px; margin-bottom: 10px; transition: 0.3s; color: #fff; }
+        .payment-btn:hover { transform: scale(1.02); }
+        .btn-tg { background: #0088cc; box-shadow: 0 4px 10px rgba(0, 136, 204, 0.3); }
+        .btn-eitaa { background: #f39c12; box-shadow: 0 4px 10px rgba(243, 156, 18, 0.3); }
+        .btn-rubika { background: #6c5ce7; box-shadow: 0 4px 10px rgba(108, 92, 231, 0.3); }
+        .online-payment-text { font-size: 11px; color: var(--text-muted); margin-top: 5px; display: block; text-align: center;}
+
+        /* کد مشتری */
         .customer-code-box { background: var(--code-bg); border: 2px dashed #ffc107; border-radius: 15px; padding: 15px; margin: 20px 0; transition: background-color 0.3s; }
         .customer-code { font-size: 35px; font-weight: 900; color: var(--code-text); letter-spacing: 5px; }
         .warning-text { background: var(--warning-bg); color: var(--warning-text); padding: 10px; border-radius: 10px; font-size: 12px; margin-top: 10px; text-align: right; font-weight: bold; transition: background-color 0.3s; }
 
-        .online-pay-btn { display: block; width: 100%; background: #0984e3; color: #fff; padding: 15px; border-radius: 12px; text-decoration: none; font-weight: bold; font-size: 16px; margin-bottom: 15px; transition: 0.3s; box-shadow: 0 4px 15px rgba(9, 132, 227, 0.3); }
-        .online-pay-btn:hover { background: #74b9ff; transform: translateY(-2px); }
-        .online-pay-text { font-size: 11px; color: var(--text-muted); margin-top: 5px; display: block; margin-bottom: 20px;}
-
-        .social-links { background: var(--social-bg); border-radius: 15px; padding: 15px; text-align: right; font-size: 13px; transition: background-color 0.3s; }
-        .social-links h3 { margin-bottom: 10px; color: var(--text-color); font-size: 14px; text-align: center;}
-        .social-links a { display: inline-block; margin: 5px; color: #6c5ce7; text-decoration: none; font-weight: bold; background: var(--card-bg); padding: 8px 12px; border-radius: 8px; border: 1px solid var(--border-color); transition: transform 0.2s; }
-        .social-links a:hover { transform: translateY(-2px); }
-        
         .btn-back { display: inline-block; margin-top: 20px; color: var(--text-muted); text-decoration: none; font-weight: bold; font-size: 13px; transition: color 0.3s; }
         .btn-back:hover { color: #6c5ce7; }
 
-        /* دکمه شناور چندکاره (FAB) */
+        /* FAB */
         .fab-container { position: fixed; bottom: 30px; left: 30px; z-index: 1000; display: flex; flex-direction: column; align-items: center; gap: 15px; }
         .fab-main { width: 60px; height: 60px; border-radius: 50%; background: #6c5ce7; color: #fff; border: none; font-size: 28px; cursor: pointer; box-shadow: 0 4px 15px rgba(108, 92, 231, 0.4); transition: transform 0.3s, background 0.3s; display: flex; justify-content: center; align-items: center; animation: floatAnim 3s ease-in-out infinite; }
         .fab-main:hover { transform: scale(1.1); background: #5a4bcf; }
@@ -98,10 +101,7 @@
         .fab-eitaa { background: #f39c12; }
         @keyframes floatAnim { 0% { transform: translateY(0); } 50% { transform: translateY(-10px); } 100% { transform: translateY(0); } }
 
-        @media (max-width: 600px) { 
-            .card-number-display { font-size: 20px; letter-spacing: 2px; }
-            .fab-container { bottom: 20px; left: 20px; } .fab-main { width: 50px; height: 50px; font-size: 24px; } .fab-option { width: 40px; height: 40px; font-size: 18px; } 
-        }
+        @media (max-width: 600px) { .card-number-display { font-size: 20px; letter-spacing: 2px; } .fab-container { bottom: 20px; left: 20px; } .fab-main { width: 50px; height: 50px; font-size: 24px; } .fab-option { width: 40px; height: 40px; font-size: 18px; } }
     </style>
 </head>
 <body>
@@ -111,9 +111,22 @@
         <div class="icon">🛒</div>
         <h1>تکمیل سفارش و پرداخت</h1>
         
-        <a href="https://t.me/site_saz1" class="online-pay-btn">💳 پرداخت اینترنتی (دریافت لینک)</a>
-        <span class="online-pay-text">برای پرداخت امن اینترنتی، روی دکمه بالا بزنید تا لینک درگاه برای شما در تلگرام ارسال شود.</span>
+        <!-- کادر نمایش مبلغ داینامیک -->
+        <div class="order-summary">
+            <span class="title" id="orderTitle">در حال بارگذاری...</span>
+            <span class="price" id="orderPrice">...</span>
+        </div>
 
+        <!-- دکمه‌های پرداخت اینترنتی -->
+        <div class="online-payment-section">
+            <h3>💳 برای دریافت لینک پرداخت اینترنتی، به یکی از آیدی‌های زیر پیام دهید:</h3>
+            <a href="https://t.me/site_saz1" target="_blank" class="payment-btn btn-tg">✈️ دریافت لینک از تلگرام</a>
+            <a href="https://eitaa.com/site_saz1" target="_blank" class="payment-btn btn-eitaa">🟠 دریافت لینک از ایتا</a>
+            <a href="https://rubika.ir/site_saz1" target="_blank" class="payment-btn btn-rubika">🔵 دریافت لینک از روبیکا</a>
+            <span class="online-payment-text">لطفاً نام پکیج و کد مشتری خود را در پیام ذکر کنید.</span>
+        </div>
+
+        <!-- کارت بانکی -->
         <div class="bank-card-wrapper">
             <div class="bank-card">
                 <div class="bank-header">
@@ -127,7 +140,9 @@
                 </div>
             </div>
         </div>
+        <p style="font-size:12px; color:var(--text-muted); margin-bottom: 10px;">یا واریز مستقیم به شماره کارت بالا (کارت به کارت)</p>
 
+        <!-- کد مشتری -->
         <div class="customer-code-box">
             <p style="font-size: 13px; color: var(--text-muted); margin-bottom: 5px;">کد مشتری اختصاصی شما:</p>
             <div class="customer-code" id="customerNum">...</div>
@@ -135,13 +150,6 @@
                 ⚠️ <b>الزامی:</b> کد بالا را ذخیره کنید.<br>
                 پس از واریز، <b>عکس رسید + این کد</b> را برای ما ارسال کنید.
             </div>
-        </div>
-
-        <div class="social-links">
-            <h3>📩 ارسال رسید به پشتیبانی:</h3>
-            <a href="https://t.me/site_saz1">✈️ تلگرام</a>
-            <a href="https://eitaa.com/site_saz1">🟠 ایتا</a>
-            <a href="https://rubika.ir/site_saz1">🔵 روبیکا</a>
         </div>
 
         <a href="index.html" class="btn-back">🏠 بازگشت به صفحه اصلی</a>
@@ -157,11 +165,35 @@
     </div>
 
     <script>
+        // ۱. تم تاریک
         const themeToggleBtn = document.getElementById('theme-toggle'); const currentTheme = localStorage.getItem('theme');
         if (currentTheme) { document.documentElement.setAttribute('data-theme', currentTheme); if (currentTheme === 'dark') themeToggleBtn.textContent = '☀️'; }
         themeToggleBtn.addEventListener('click', () => { let theme = document.documentElement.getAttribute('data-theme'); if (theme === 'dark') { document.documentElement.setAttribute('data-theme', 'light'); localStorage.setItem('theme', 'light'); themeToggleBtn.textContent = '🌙'; } else { document.documentElement.setAttribute('data-theme', 'dark'); localStorage.setItem('theme', 'dark'); themeToggleBtn.textContent = '☀️'; } });
+
+        // ۲. دکمه شناور
         document.getElementById('fabMain').addEventListener('click', function(e) { e.preventDefault(); document.getElementById('fabContainer').classList.toggle('active'); });
-        document.addEventListener("DOMContentLoaded", () => { const API_URL = "https://script.google.com/macros/s/AKfycbx_I0vbFJ4Oq-d1DtFF2gWXZfXQnjSNB2epzVu3DM2OWqlK8kI4Yo952TzW5bDX4Vy3uQ/exec"; fetch(API_URL).then(response => response.json()).then(data => { document.getElementById("customerNum").textContent = data.number; }).catch(error => { document.getElementById("customerNum").textContent = "خطا"; }); });
+
+        // ۳. خواندن قیمت و اسم پکیج از URL
+        document.addEventListener("DOMContentLoaded", () => {
+            const urlParams = new URLSearchParams(window.location.search);
+            const price = urlParams.get('price') || '120000';
+            const title = urlParams.get('title') || 'خرید هاست';
+
+            document.getElementById('orderTitle').textContent = title;
+            // تبدیل عدد به فرمت فارسی با کاما
+            document.getElementById('orderPrice').textContent = parseInt(price).toLocaleString('fa-IR') + ' تومان';
+
+            // ۴. دریافت کد مشتری از گوگل شیت
+            const API_URL = "https://script.google.com/macros/s/AKfycbx_I0vbFJ4Oq-d1DtFF2gWXZfXQnjSNB2epzVu3DM2OWqlK8kI4Yo952TzW5bDX4Vy3uQ/exec";
+            fetch(API_URL)
+                .then(response => response.json())
+                .then(data => {
+                    document.getElementById("customerNum").textContent = data.number;
+                })
+                .catch(error => {
+                    document.getElementById("customerNum").textContent = "خطا";
+                });
+        });
     </script>
 </body>
 </html>
