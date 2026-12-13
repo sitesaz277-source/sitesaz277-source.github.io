@@ -179,35 +179,17 @@
         if (currentLang === 'en') { setLanguage('en'); } else { langToggleBtn.textContent = 'EN'; }
         langToggleBtn.addEventListener('click', () => { const newLang = document.documentElement.lang === 'fa' ? 'en' : 'fa'; setLanguage(newLang); });
 
-        // --- Order Details & Customer Code (با دریافت نرخ زنده دلار از TGJU) ---
-        document.addEventListener("DOMContentLoaded", async () => {
+        // --- Order Details & Customer Code (با محاسبه ثابت ۳۰۰ هزار تومانی) ---
+        document.addEventListener("DOMContentLoaded", () => {
             const urlParams = new URLSearchParams(window.location.search);
-            const price = urlParams.get('price') || '120000';
+            const price = urlParams.get('price') || '300000';
             const title = urlParams.get('title') || 'خرید هاست';
             
             document.getElementById('orderTitle').textContent = title;
             document.getElementById('orderPrice').textContent = parseInt(price).toLocaleString('fa-IR') + ' تومان';
             
-            // دریافت نرخ زنده دلار از TGJU
-            let marketRate = 288500;
-            try {
-                const proxyUrl = 'https://api.allorigins.win/get?url=' + encodeURIComponent('https://www.tgju.org/profile/price_dollar_rl');
-                const response = await fetch(proxyUrl);
-                const data = await response.json();
-                
-                const parser = new DOMParser();
-                const doc = parser.parseFromString(data.contents, 'text/html');
-                const priceElement = doc.querySelector('span[data-col="info.last_trade.PDrCotVal"]');
-                
-                if (priceElement) {
-                    const priceInRials = parseInt(priceElement.textContent.replace(/,/g, ''));
-                    if (!isNaN(priceInRials)) {
-                        marketRate = Math.round(priceInRials / 10);
-                    }
-                }
-            } catch (error) { console.log("خطا در ارتباط با TGJU."); }
-
-            // نمایش قیمت در صفحه پرداخت
+            // محاسبه دلار با نرخ ثابت ۳۰۰,۰۰۰
+            const marketRate = 300000;
             if (!isNaN(parseInt(price)) && marketRate > 0) {
                 document.getElementById('orderPriceUsd').textContent = `~ $${(parseInt(price) / marketRate).toFixed(2)} USD`;
             } else {
