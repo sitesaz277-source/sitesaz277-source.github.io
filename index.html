@@ -9,13 +9,10 @@
     <link href="https://cdn.jsdelivr.net/gh/rastikerdar/vazirmatn@v33.003/Vazirmatn-font-face.css" rel="stylesheet" type="text/css" />
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     
-    <!-- کدهای عکس پیش‌نمایش -->
     <meta property="og:title" content="سایت ساز | بهترین سرویس طراحی سایت و هاست">
     <meta property="og:description" content="طراحی انواع سایت‌های فروشگاهی و شخصی با بهترین کیفیت و قیمت">
     <meta property="og:image" content="https://sitesaz277-source.github.io/preview.jpg">
     <meta property="og:type" content="website">
-
-    <!-- ⚠️ کد ثبت گوگل (دست نزن!) -->
     <meta name="google-site-verification" content="PsGFicwlm8Y_eb_uEx8ZZiYsIm8dShp16SRsou5nK4o" />
 
     <style>
@@ -24,12 +21,10 @@
             --text-muted: #636e72; --shadow: 0 5px 15px rgba(0,0,0,0.05); --border-color: #eee;
             --primary-color: #6c5ce7;
         }
-
         [data-theme="dark"] {
             --bg-color: #1a1a2e; --text-color: #e0e0e0; --card-bg: #16213e; --header-bg: #16213e;
             --text-muted: #a0a0a0; --shadow: 0 5px 15px rgba(0,0,0,0.3); --border-color: #2a3b5c;
         }
-
         * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Vazirmatn', sans-serif; }
         body { background-color: var(--bg-color); color: var(--text-color); line-height: 1.6; transition: background-color 0.3s, color 0.3s; overflow-x: hidden; }
         html[lang="en"] * { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; }
@@ -254,23 +249,17 @@
         <div class="support-box reveal">
             <p data-fa="برای سفارش، مشاوره یا پیگیری مشکلات، از طریق آیدی‌های زیر با ما در ارتباط باشید:" data-en="For orders, consultation, or tracking issues, contact us via the following IDs:">برای سفارش، مشاوره یا پیگیری مشکلات، از طریق آیدی‌های زیر با ما در ارتباط باشید:</p>
             <div class="support-links">
-                <a href="https://t.me/site_saz1" class="support-item">
-                    <i class="fa-brands fa-telegram" style="color: #0088cc; font-size: 20px;"></i> Telegram: @site_saz1
-                </a>
-                <a href="https://eitaa.com/site_saz1" class="support-item">
-                    <span style="background: #f39c12; color: white; border-radius: 50%; width: 22px; height: 22px; display: inline-flex; justify-content: center; align-items: center; font-size: 12px; font-weight: bold;">E</span> Eitaa: @site_saz1
-                </a>
-                <a href="https://rubika.ir/site_saz1" class="support-item">
-                    <span style="background: #6c5ce7; color: white; border-radius: 50%; width: 22px; height: 22px; display: inline-flex; justify-content: center; align-items: center; font-size: 12px; font-weight: bold;">R</span> Rubika: @site_saz1
-                </a>
+                <a href="https://t.me/site_saz1" class="support-item"><i class="fa-brands fa-telegram" style="color: #0088cc; font-size: 20px;"></i> Telegram: @site_saz1</a>
+                <a href="https://eitaa.com/site_saz1" class="support-item"><span style="background: #f39c12; color: white; border-radius: 50%; width: 22px; height: 22px; display: inline-flex; justify-content: center; align-items: center; font-size: 12px; font-weight: bold;">E</span> Eitaa: @site_saz1</a>
+                <a href="https://rubika.ir/site_saz1" class="support-item"><span style="background: #6c5ce7; color: white; border-radius: 50%; width: 22px; height: 22px; display: inline-flex; justify-content: center; align-items: center; font-size: 12px; font-weight: bold;">R</span> Rubika: @site_saz1</a>
             </div>
         </div>
 
         <h2 class="section-title reveal" data-fa="تماس مستقیم با ما 📩" data-en="Contact Us Directly 📩">تماس مستقیم با ما 📩</h2>
         <div class="contact-box reveal">
             <form action="https://api.web3forms.com/submit" method="POST" id="contactForm">
-                <!-- ⚠️ کلید فرم تماس (دست نزن!) -->
                 <input type="hidden" name="access_key" value="4e77c81b-4ffa-407b-a02e-f2c0a43d0b2d">
+                <input type="hidden" name="subject" value="پیام جدید از صفحه اصلی سایت ساز">
                 <input type="text" name="name" placeholder="نام شما" data-fa-placeholder="نام شما" data-en-placeholder="Your Name" required>
                 <input type="email" name="email" placeholder="ایمیل یا شماره تماس" data-fa-placeholder="ایمیل یا شماره تماس" data-en-placeholder="Email or Phone" required>
                 <textarea name="message" rows="4" placeholder="پیام شما..." data-fa-placeholder="پیام شما..." data-en-placeholder="Your Message..." required></textarea>
@@ -292,13 +281,11 @@
     </div>
 
     <script>
-        // --- Preloader & Dark Mode ---
         window.addEventListener('load', () => { const preloader = document.getElementById('preloader'); preloader.style.opacity = '0'; setTimeout(() => { preloader.style.display = 'none'; }, 500); });
         const themeToggleBtn = document.getElementById('theme-toggle'); const currentTheme = localStorage.getItem('theme');
         if (currentTheme) { document.documentElement.setAttribute('data-theme', currentTheme); if (currentTheme === 'dark') themeToggleBtn.textContent = '☀️'; }
         themeToggleBtn.addEventListener('click', () => { let theme = document.documentElement.getAttribute('data-theme'); if (theme === 'dark') { document.documentElement.setAttribute('data-theme', 'light'); localStorage.setItem('theme', 'light'); themeToggleBtn.textContent = '🌙'; } else { document.documentElement.setAttribute('data-theme', 'dark'); localStorage.setItem('theme', 'dark'); themeToggleBtn.textContent = '☀️'; } });
 
-        // --- Language Switcher ---
         const langToggleBtn = document.getElementById('lang-toggle');
         const currentLang = localStorage.getItem('lang') || 'fa';
         function setLanguage(lang) {
@@ -316,7 +303,6 @@
         if (currentLang === 'en') { setLanguage('en'); } else { langToggleBtn.textContent = 'EN'; }
         langToggleBtn.addEventListener('click', () => { const newLang = document.documentElement.lang === 'fa' ? 'en' : 'fa'; setLanguage(newLang); resetTypewriter(); });
 
-        // --- Typewriter ---
         let texts = []; let count = 0, index = 0, currentText = '', letter = '', typeTimeout;
         function resetTypewriter() {
             clearTimeout(typeTimeout); count = 0; index = 0; letter = '';
@@ -331,19 +317,6 @@
         }
         resetTypewriter();
 
-        // --- محاسبه قیمت دلاری با نرخ ثابت ۳۰۰,۰۰۰ تومان ---
-        function calculateUsdPrices() {
-            const marketRate = 300000; 
-            document.querySelectorAll('.usd-price').forEach(el => {
-                const irrPrice = parseFloat(el.getAttribute('data-irr'));
-                if (irrPrice && marketRate > 0) {
-                    el.textContent = `~ $${(irrPrice / marketRate).toFixed(2)} USD`;
-                }
-            });
-        }
-        calculateUsdPrices();
-
-        // --- Particles & 3D Tilt & Scroll Reveal & FAB ---
         const canvas = document.getElementById('particles-js'); const ctx = canvas.getContext('2d'); let particlesArray = []; canvas.width = window.innerWidth; canvas.height = document.querySelector('.hero').offsetHeight;
         class Particle { constructor() { this.x = Math.random() * canvas.width; this.y = canvas.height; this.size = Math.random() * 3 + 1; this.speedY = Math.random() * 1.5 + 0.5; this.speedX = (Math.random() - 0.5) * 0.5; this.opacity = Math.random() * 0.5 + 0.2; } update() { this.y -= this.speedY; this.x += this.speedX; if (this.y < 0) { this.y = canvas.height; this.x = Math.random() * canvas.width; } } draw() { ctx.fillStyle = `rgba(255, 255, 255, ${this.opacity})`; ctx.beginPath(); ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2); ctx.fill(); } }
         for (let i = 0; i < 50; i++) particlesArray.push(new Particle());
@@ -353,7 +326,6 @@
         function reveal() { var reveals = document.querySelectorAll(".reveal"); for (var i = 0; i < reveals.length; i++) { var windowHeight = window.innerHeight; var elementTop = reveals[i].getBoundingClientRect().top; if (elementTop < windowHeight - 100) reveals[i].classList.add("active"); } } window.addEventListener("scroll", reveal); reveal();
         document.getElementById('fabMain').addEventListener('click', function(e) { e.preventDefault(); document.getElementById('fabContainer').classList.toggle('active'); });
     
-        // --- Contact Form AJAX ---
         const form = document.getElementById('contactForm');
         const formStatus = document.getElementById('formStatus');
         form.addEventListener('submit', function(e) {
