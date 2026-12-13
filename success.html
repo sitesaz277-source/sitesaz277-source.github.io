@@ -4,6 +4,10 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>پرداخت و دریافت کد | سایت ساز</title>
+    
+    <!-- آیکون تب مرورگر (Favicon) -->
+    <link rel="icon" type="image/jpeg" href="preview.jpg">
+
     <link href="https://cdn.jsdelivr.net/gh/rastikerdar/vazirmatn@v33.003/Vazirmatn-font-face.css" rel="stylesheet" type="text/css" />
     <style>
         :root {
@@ -38,24 +42,9 @@
         
         body { background-color: var(--bg-color); color: var(--text-color); display: flex; justify-content: center; align-items: center; min-height: 100vh; padding: 20px; transition: background-color 0.3s, color 0.3s; }
         
-        /* انیمیشن ورود کارت */
-        @keyframes fadeUp {
-            from { opacity: 0; transform: translateY(30px); }
-            to { opacity: 1; transform: translateY(0); }
-        }
+        @keyframes fadeUp { from { opacity: 0; transform: translateY(30px); } to { opacity: 1; transform: translateY(0); } }
         
-        .card-container { 
-            background: var(--card-bg); 
-            border-radius: 20px; 
-            padding: 30px 20px; 
-            max-width: 500px; 
-            width: 100%; 
-            text-align: center; 
-            box-shadow: var(--shadow); 
-            position: relative; 
-            transition: background-color 0.3s; 
-            animation: fadeUp 0.6s ease-out;
-        }
+        .card-container { background: var(--card-bg); border-radius: 20px; padding: 30px 20px; max-width: 500px; width: 100%; text-align: center; box-shadow: var(--shadow); position: relative; transition: background-color 0.3s; animation: fadeUp 0.6s ease-out; }
 
         .theme-toggle { position: absolute; top: 15px; left: 15px; background: none; border: none; font-size: 20px; cursor: pointer; transition: transform 0.3s; }
         .theme-toggle:hover { transform: scale(1.1); }
@@ -63,61 +52,23 @@
         .icon { font-size: 50px; margin-bottom: 10px; }
         h1 { color: var(--text-color); font-size: 20px; margin-bottom: 20px; font-weight: 800; }
         
-        /* استایل جدید کارت بانکی */
-        .bank-card-wrapper {
-            perspective: 1000px;
-            margin-bottom: 25px;
-        }
-        .bank-card {
-            background: linear-gradient(135deg, #2c3e50, #000000);
-            border-radius: 20px;
-            padding: 25px 20px;
-            color: #fff;
-            box-shadow: 0 15px 30px rgba(0,0,0,0.3);
-            position: relative;
-            overflow: hidden;
-            text-align: left;
-            direction: ltr;
-            transition: transform 0.3s;
-        }
-        .bank-card:hover {
-            transform: rotateY(5deg) rotateX(5deg);
-        }
-        /* افکت درخشش روی کارت */
-        .bank-card::before {
-            content: '';
-            position: absolute;
-            top: -50%; left: -50%;
-            width: 200%; height: 200%;
-            background: linear-gradient(to bottom right, rgba(255,255,255,0) 0%, rgba(255,255,255,0.1) 50%, rgba(255,255,255,0) 100%);
-            transform: rotate(45deg);
-            transition: transform 0.5s;
-        }
-        .bank-card:hover::before {
-            transform: rotate(45deg) translate(50%, 50%);
-        }
+        .bank-card-wrapper { perspective: 1000px; margin-bottom: 25px; }
+        .bank-card { background: linear-gradient(135deg, #2c3e50, #000000); border-radius: 20px; padding: 25px 20px; color: #fff; box-shadow: 0 15px 30px rgba(0,0,0,0.3); position: relative; overflow: hidden; text-align: left; direction: ltr; transition: transform 0.3s; }
+        .bank-card:hover { transform: rotateY(5deg) rotateX(5deg); }
+        .bank-card::before { content: ''; position: absolute; top: -50%; left: -50%; width: 200%; height: 200%; background: linear-gradient(to bottom right, rgba(255,255,255,0) 0%, rgba(255,255,255,0.1) 50%, rgba(255,255,255,0) 100%); transform: rotate(45deg); transition: transform 0.5s; }
+        .bank-card:hover::before { transform: rotate(45deg) translate(50%, 50%); }
         
         .bank-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 25px; }
         .bank-chip { width: 45px; height: 35px; background: linear-gradient(135deg, #f1c40f, #f39c12); border-radius: 8px; position: relative; }
-        /* خطوط روی چیپ کارت */
         .bank-chip::after { content: ''; position: absolute; top: 50%; left: 10%; width: 80%; height: 1px; background: rgba(0,0,0,0.3); box-shadow: 0 5px 0 rgba(0,0,0,0.3), 0 -5px 0 rgba(0,0,0,0.3); }
         
         .bank-logo { font-size: 18px; font-weight: bold; font-style: italic; letter-spacing: 1px; }
         
-        .card-number-display {
-            font-size: 24px;
-            font-weight: 600;
-            letter-spacing: 3px;
-            font-family: monospace;
-            margin-bottom: 25px;
-            text-shadow: 1px 1px 2px rgba(0,0,0,0.5);
-            cursor: copy;
-        }
+        .card-number-display { font-size: 24px; font-weight: 600; letter-spacing: 3px; font-family: monospace; margin-bottom: 25px; text-shadow: 1px 1px 2px rgba(0,0,0,0.5); cursor: copy; }
         
         .bank-footer { display: flex; justify-content: space-between; font-size: 12px; opacity: 0.8; text-transform: uppercase; }
         .bank-name-text { font-size: 14px; }
 
-        /* بقیه استایل‌ها */
         .customer-code-box { background: var(--code-bg); border: 2px dashed #ffc107; border-radius: 15px; padding: 15px; margin: 20px 0; transition: background-color 0.3s; }
         .customer-code { font-size: 35px; font-weight: 900; color: var(--code-text); letter-spacing: 5px; }
         .warning-text { background: var(--warning-bg); color: var(--warning-text); padding: 10px; border-radius: 10px; font-size: 12px; margin-top: 10px; text-align: right; font-weight: bold; transition: background-color 0.3s; }
@@ -163,7 +114,6 @@
         <a href="https://t.me/site_saz1" class="online-pay-btn">💳 پرداخت اینترنتی (دریافت لینک)</a>
         <span class="online-pay-text">برای پرداخت امن اینترنتی، روی دکمه بالا بزنید تا لینک درگاه برای شما در تلگرام ارسال شود.</span>
 
-        <!-- کارت بانکی جدید -->
         <div class="bank-card-wrapper">
             <div class="bank-card">
                 <div class="bank-header">
@@ -197,7 +147,6 @@
         <a href="index.html" class="btn-back">🏠 بازگشت به صفحه اصلی</a>
     </div>
 
-    <!-- دکمه شناور چندکاره -->
     <div class="fab-container" id="fabContainer">
         <div class="fab-options">
             <a href="https://t.me/site_saz1" class="fab-option fab-telegram" target="_blank" title="تلگرام">✈️</a>
@@ -208,49 +157,11 @@
     </div>
 
     <script>
-        // ۱. تم تاریک
-        const themeToggleBtn = document.getElementById('theme-toggle');
-        const currentTheme = localStorage.getItem('theme');
-
-        if (currentTheme) {
-            document.documentElement.setAttribute('data-theme', currentTheme);
-            if (currentTheme === 'dark') {
-                themeToggleBtn.textContent = '☀️';
-            }
-        }
-
-        themeToggleBtn.addEventListener('click', () => {
-            let theme = document.documentElement.getAttribute('data-theme');
-            if (theme === 'dark') {
-                document.documentElement.setAttribute('data-theme', 'light');
-                localStorage.setItem('theme', 'light');
-                themeToggleBtn.textContent = '🌙';
-            } else {
-                document.documentElement.setAttribute('data-theme', 'dark');
-                localStorage.setItem('theme', 'dark');
-                themeToggleBtn.textContent = '☀️';
-            }
-        });
-
-        // ۲. دکمه شناور
-        document.getElementById('fabMain').addEventListener('click', function(e) {
-            e.preventDefault();
-            document.getElementById('fabContainer').classList.toggle('active');
-        });
-
-        // ۳. اسکریپت دریافت کد مشتری از گوگل شیت (دست نزن!)
-        document.addEventListener("DOMContentLoaded", () => {
-            const API_URL = "https://script.google.com/macros/s/AKfycbx_I0vbFJ4Oq-d1DtFF2gWXZfXQnjSNB2epzVu3DM2OWqlK8kI4Yo952TzW5bDX4Vy3uQ/exec";
-
-            fetch(API_URL)
-                .then(response => response.json())
-                .then(data => {
-                    document.getElementById("customerNum").textContent = data.number;
-                })
-                .catch(error => {
-                    document.getElementById("customerNum").textContent = "خطا";
-                });
-        });
+        const themeToggleBtn = document.getElementById('theme-toggle'); const currentTheme = localStorage.getItem('theme');
+        if (currentTheme) { document.documentElement.setAttribute('data-theme', currentTheme); if (currentTheme === 'dark') themeToggleBtn.textContent = '☀️'; }
+        themeToggleBtn.addEventListener('click', () => { let theme = document.documentElement.getAttribute('data-theme'); if (theme === 'dark') { document.documentElement.setAttribute('data-theme', 'light'); localStorage.setItem('theme', 'light'); themeToggleBtn.textContent = '🌙'; } else { document.documentElement.setAttribute('data-theme', 'dark'); localStorage.setItem('theme', 'dark'); themeToggleBtn.textContent = '☀️'; } });
+        document.getElementById('fabMain').addEventListener('click', function(e) { e.preventDefault(); document.getElementById('fabContainer').classList.toggle('active'); });
+        document.addEventListener("DOMContentLoaded", () => { const API_URL = "https://script.google.com/macros/s/AKfycbx_I0vbFJ4Oq-d1DtFF2gWXZfXQnjSNB2epzVu3DM2OWqlK8kI4Yo952TzW5bDX4Vy3uQ/exec"; fetch(API_URL).then(response => response.json()).then(data => { document.getElementById("customerNum").textContent = data.number; }).catch(error => { document.getElementById("customerNum").textContent = "خطا"; }); });
     </script>
 </body>
 </html>
