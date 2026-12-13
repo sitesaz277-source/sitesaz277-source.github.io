@@ -118,6 +118,7 @@
 
         <div class="usdt-section">
             <h3 data-fa="💎 پرداخت ارزی (USDT - TRC20)" data-en="💎 Crypto Payment (USDT - TRC20)">💎 پرداخت ارزی (USDT - TRC20)</h3>
+            <!-- ⚠️ آدرس ولت تتر (دست نزن!) -->
             <div class="usdt-address" id="usdtWallet" title="Click to copy">TKdQEPxYYRnR11AhbfdQzzkCCPGZPWXNBV</div>
             <p class="usdt-note" data-fa="لطفاً فقط از شبکه TRC20 استفاده کنید. پس از واریز، تصویر رسید را ارسال کنید." data-en="Please use TRC20 network only. After transfer, send the receipt.">لطفاً فقط از شبکه TRC20 استفاده کنید. پس از واریز، تصویر رسید را ارسال کنید.</p>
         </div>
@@ -140,6 +141,7 @@
         <div class="contact-box">
             <h3 data-fa="تماس مستقیم با ما 📩" data-en="Contact Us Directly 📩">تماس مستقیم با ما 📩</h3>
             <form action="https://api.web3forms.com/submit" method="POST" id="contactForm">
+                <!-- ⚠️ کلید فرم تماس (دست نزن!) -->
                 <input type="hidden" name="access_key" value="4e77c81b-4ffa-407b-a02e-f2c0a43d0b2d">
                 <input type="hidden" name="subject" value="پیام جدید از صفحه پرداخت سایت ساز">
                 <input type="text" name="name" placeholder="نام شما" data-fa-placeholder="نام شما" data-en-placeholder="Your Name" required style="margin-bottom: 10px;">
@@ -177,7 +179,7 @@
         if (currentLang === 'en') { setLanguage('en'); } else { langToggleBtn.textContent = 'EN'; }
         langToggleBtn.addEventListener('click', () => { const newLang = document.documentElement.lang === 'fa' ? 'en' : 'fa'; setLanguage(newLang); });
 
-        // --- Order Details & Customer Code (با دریافت نرخ زنده دلار) ---
+        // --- Order Details & Customer Code (با دریافت نرخ زنده دلار از TGJU) ---
         document.addEventListener("DOMContentLoaded", async () => {
             const urlParams = new URLSearchParams(window.location.search);
             const price = urlParams.get('price') || '120000';
@@ -186,20 +188,34 @@
             document.getElementById('orderTitle').textContent = title;
             document.getElementById('orderPrice').textContent = parseInt(price).toLocaleString('fa-IR') + ' تومان';
             
-            // دریافت نرخ زنده دلار
-            let marketRate = 600000;
+            // دریافت نرخ زنده دلار از TGJU
+            let marketRate = 288500;
             try {
-                const response = await fetch('https://raw.githubusercontent.com/HosseinOdd/Navasan-API/main/data/fiat.json');
-                if (response.ok) {
-                    const data = await response.json();
-                    const usdPriceInRial = data.fiat?.usd?.value || data.usd;
-                    if (usdPriceInRial) { marketRate = Math.round(usdPriceInRial / 10); }
+                const proxyUrl = 'https://api.allorigins.win/get?url=' + encodeURIComponent('https://www.tgju.org/profile/price_dollar_rl');
+                const response = await fetch(proxyUrl);
+                const data = await response.json();
+                
+                const parser = new DOMParser();
+                const doc = parser.parseFromString(data.contents, 'text/html');
+                const priceElement = doc.querySelector('span[data-col="info.last_trade.PDrCotVal"]');
+                
+                if (priceElement) {
+                    const priceInRials = parseInt(priceElement.textContent.replace(/,/g, ''));
+                    if (!isNaN(priceInRials)) {
+                        marketRate = Math.round(priceInRials / 10);
+                    }
                 }
-            } catch (error) { console.log("خطا در دریافت نرخ."); }
+            } catch (error) { console.log("خطا در ارتباط با TGJU."); }
 
-            document.getElementById('orderPriceUsd').textContent = `~ $${(parseInt(price) / marketRate).toFixed(2)} USD`;
+            // نمایش قیمت در صفحه پرداخت
+            if (!isNaN(parseInt(price)) && marketRate > 0) {
+                document.getElementById('orderPriceUsd').textContent = `~ $${(parseInt(price) / marketRate).toFixed(2)} USD`;
+            } else {
+                document.getElementById('orderPriceUsd').textContent = `~ $0.00 USD`;
+            }
 
             // دریافت کد مشتری از گوگل شیت
+            // ⚠️ کد اتصال به گوگل شیت (دست نزن!)
             const API_URL = "https://script.google.com/macros/s/AKfycbx_I0vbFJ4Oq-d1DtFF2gWXZfXQnjSNB2epzVu3DM2OWqlK8kI4Yo952TzW5bDX4Vy3uQ/exec";
             fetch(API_URL)
                 .then(response => response.json())
