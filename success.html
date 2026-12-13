@@ -118,14 +118,13 @@
 
         <div class="usdt-section">
             <h3 data-fa="💎 پرداخت ارزی (USDT - TRC20)" data-en="💎 Crypto Payment (USDT - TRC20)">💎 پرداخت ارزی (USDT - TRC20)</h3>
-            <!-- ⚠️ آدرس ولت تتر (دست نزن!) -->
             <div class="usdt-address" id="usdtWallet" title="Click to copy">TKdQEPxYYRnR11AhbfdQzzkCCPGZPWXNBV</div>
             <p class="usdt-note" data-fa="لطفاً فقط از شبکه TRC20 استفاده کنید. پس از واریز، تصویر رسید را ارسال کنید." data-en="Please use TRC20 network only. After transfer, send the receipt.">لطفاً فقط از شبکه TRC20 استفاده کنید. پس از واریز، تصویر رسید را ارسال کنید.</p>
         </div>
 
         <div class="customer-code-box">
             <p style="font-size: 13px; color: var(--text-muted); margin-bottom: 5px;" data-fa="کد مشتری اختصاصی شما:" data-en="Your unique customer code:">کد مشتری اختصاصی شما:</p>
-            <div class="customer-code" id="customerNum">...</div>
+            <div class="customer-code" id="customerNum" data-fa="در حال دریافت..." data-en="Loading...">در حال دریافت...</div>
             <div class="warning-text">
                 ⚠️ <b data-fa="الزامی:" data-en="Mandatory:">الزامی:</b> <span data-fa="کد بالا را ذخیره کنید.<br>پس از واریز، <b>عکس رسید + این کد</b> را برای ما ارسال کنید." data-en="Save the code above.<br>After payment, send us <b>the receipt + this code</b>.">کد بالا را ذخیره کنید.<br>پس از واریز، <b>عکس رسید + این کد</b> را برای ما ارسال کنید.</span>
             </div>
@@ -141,7 +140,6 @@
         <div class="contact-box">
             <h3 data-fa="تماس مستقیم با ما 📩" data-en="Contact Us Directly 📩">تماس مستقیم با ما 📩</h3>
             <form action="https://api.web3forms.com/submit" method="POST" id="contactForm">
-                <!-- ⚠️ کلید فرم تماس (دست نزن!) -->
                 <input type="hidden" name="access_key" value="4e77c81b-4ffa-407b-a02e-f2c0a43d0b2d">
                 <input type="hidden" name="subject" value="پیام جدید از صفحه پرداخت سایت ساز">
                 <input type="text" name="name" placeholder="نام شما" data-fa-placeholder="نام شما" data-en-placeholder="Your Name" required style="margin-bottom: 10px;">
@@ -156,12 +154,12 @@
     </div>
 
     <script>
-        // --- Dark Mode ---
+        // تنظیم دارک مود
         const themeToggleBtn = document.getElementById('theme-toggle'); const currentTheme = localStorage.getItem('theme');
         if (currentTheme) { document.documentElement.setAttribute('data-theme', currentTheme); if (currentTheme === 'dark') themeToggleBtn.textContent = '☀️'; }
         themeToggleBtn.addEventListener('click', () => { let theme = document.documentElement.getAttribute('data-theme'); if (theme === 'dark') { document.documentElement.setAttribute('data-theme', 'light'); localStorage.setItem('theme', 'light'); themeToggleBtn.textContent = '🌙'; } else { document.documentElement.setAttribute('data-theme', 'dark'); localStorage.setItem('theme', 'dark'); themeToggleBtn.textContent = '☀️'; } });
 
-        // --- Language Switcher ---
+        // تنظیم تغییر زبان
         const langToggleBtn = document.getElementById('lang-toggle');
         const currentLang = localStorage.getItem('lang') || 'fa';
         function setLanguage(lang) {
@@ -179,33 +177,35 @@
         if (currentLang === 'en') { setLanguage('en'); } else { langToggleBtn.textContent = 'EN'; }
         langToggleBtn.addEventListener('click', () => { const newLang = document.documentElement.lang === 'fa' ? 'en' : 'fa'; setLanguage(newLang); });
 
-        // --- Order Details & Customer Code (با محاسبه ثابت ۳۰۰ هزار تومانی) ---
-        document.addEventListener("DOMContentLoaded", () => {
-            const urlParams = new URLSearchParams(window.location.search);
-            const price = urlParams.get('price') || '300000';
-            const title = urlParams.get('title') || 'خرید هاست';
-            
-            document.getElementById('orderTitle').textContent = title;
-            document.getElementById('orderPrice').textContent = parseInt(price).toLocaleString('fa-IR') + ' تومان';
-            
-            // محاسبه دلار با نرخ ثابت ۳۰۰,۰۰۰
-            const marketRate = 300000;
-            if (!isNaN(parseInt(price)) && marketRate > 0) {
-                document.getElementById('orderPriceUsd').textContent = `~ $${(parseInt(price) / marketRate).toFixed(2)} USD`;
-            } else {
-                document.getElementById('orderPriceUsd').textContent = `~ $0.00 USD`;
-            }
+        // ۱. نمایش سریع قیمت‌ها (بدون نیاز به صبر کردن)
+        const urlParams = new URLSearchParams(window.location.search);
+        const price = urlParams.get('price') || '300000';
+        const title = urlParams.get('title') || 'خرید هاست';
+        
+        document.getElementById('orderTitle').textContent = title;
+        document.getElementById('orderPrice').textContent = parseInt(price).toLocaleString('fa-IR') + ' تومان';
+        
+        const marketRate = 300000;
+        if (!isNaN(parseInt(price)) && marketRate > 0) {
+            document.getElementById('orderPriceUsd').textContent = `~ $${(parseInt(price) / marketRate).toFixed(2)} USD`;
+        }
 
-            // دریافت کد مشتری از گوگل شیت
-            // ⚠️ کد اتصال به گوگل شیت (دست نزن!)
-            const API_URL = "https://script.google.com/macros/s/AKfycbx_I0vbFJ4Oq-d1DtFF2gWXZfXQnjSNB2epzVu3DM2OWqlK8kI4Yo952TzW5bDX4Vy3uQ/exec";
-            fetch(API_URL)
-                .then(response => response.json())
-                .then(data => { document.getElementById("customerNum").textContent = data.number; })
-                .catch(error => { document.getElementById("customerNum").textContent = "خطا"; });
-        });
+        // ۲. دریافت کد مشتری از گوگل شیت (در پس‌زمینه)
+        const API_URL = "https://script.google.com/macros/s/AKfycbx_I0vbFJ4Oq-d1DtFF2gWXZfXQnjSNB2epzVu3DM2OWqlK8kI4Yo952TzW5bDX4Vy3uQ/exec";
+        fetch(API_URL)
+            .then(response => response.json())
+            .then(data => { 
+                document.getElementById("customerNum").textContent = data.number; 
+                // اگر زبان انگلیسی بود، کد رو با فرمت انگلیسی نشون بده (اختیاری)
+                if(document.documentElement.lang === 'en') {
+                    document.getElementById("customerNum").setAttribute('data-en', data.number);
+                }
+            })
+            .catch(error => { 
+                document.getElementById("customerNum").textContent = "خطا در دریافت";
+            });
 
-        // --- Contact Form AJAX ---
+        // ۳. فرم تماس
         const form = document.getElementById('contactForm');
         const formStatus = document.getElementById('formStatus');
         form.addEventListener('submit', function(e) {
