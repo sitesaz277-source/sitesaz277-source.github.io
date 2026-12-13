@@ -7,6 +7,8 @@
     
     <link rel="icon" type="image/jpeg" href="preview.jpg">
     <link href="https://cdn.jsdelivr.net/gh/rastikerdar/vazirmatn@v33.003/Vazirmatn-font-face.css" rel="stylesheet" type="text/css" />
+    <!-- آیکون‌های حرفه‌ای FontAwesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     
     <meta property="og:title" content="سایت ساز | بهترین سرویس طراحی سایت و هاست">
     <meta property="og:description" content="طراحی انواع سایت‌های فروشگاهی و شخصی با بهترین کیفیت و قیمت">
@@ -28,8 +30,6 @@
 
         * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Vazirmatn', sans-serif; }
         body { background-color: var(--bg-color); color: var(--text-color); line-height: 1.6; transition: background-color 0.3s, color 0.3s; overflow-x: hidden; }
-        
-        /* تغییر فونت برای انگلیسی */
         html[lang="en"] * { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; }
 
         #preloader { position: fixed; top: 0; left: 0; width: 100%; height: 100%; background-color: #1a1a2e; z-index: 99999; display: flex; flex-direction: column; justify-content: center; align-items: center; transition: opacity 0.5s ease, visibility 0.5s ease; }
@@ -67,7 +67,6 @@
         .card h3 { font-size: 20px; margin-bottom: 10px; color: var(--text-color); transform: translateZ(20px); font-weight: 800;}
         .card p { font-size: 14px; color: var(--text-muted); margin-bottom: 15px; min-height: 40px; transform: translateZ(10px); }
         
-        /* استایل قیمت‌ها */
         .price-container { margin-bottom: 15px; }
         .price { font-size: 24px; font-weight: bold; color: #00b894; margin-bottom: 5px; }
         .price span { font-size: 14px; font-weight: normal; color: var(--text-muted); }
@@ -84,11 +83,18 @@
         .btn-outline { background: transparent; border: 2px solid var(--primary-color); color: var(--primary-color); }
         .btn-outline:hover { background: var(--primary-color); color: #fff; }
 
-        .about-box, .support-box { background: var(--card-bg); border-radius: 20px; padding: 30px; margin-bottom: 40px; box-shadow: var(--shadow); border: 1px solid var(--border-color); }
+        .about-box, .support-box, .contact-box { background: var(--card-bg); border-radius: 20px; padding: 30px; margin-bottom: 40px; box-shadow: var(--shadow); border: 1px solid var(--border-color); }
         .support-links { display: flex; flex-direction: column; gap: 10px; margin-top: 15px; }
-        .support-item { display: flex; align-items: center; gap: 10px; background: var(--bg-color); padding: 12px 15px; border-radius: 10px; text-decoration: none; color: var(--text-color); font-weight: bold; transition: background 0.2s, transform 0.2s; }
+        .support-item { display: flex; align-items: center; gap: 15px; background: var(--bg-color); padding: 12px 15px; border-radius: 10px; text-decoration: none; color: var(--text-color); font-weight: bold; transition: background 0.2s, transform 0.2s; }
         .support-item:hover { background: var(--border-color); transform: translateX(-5px); }
         
+        /* استایل فرم تماس */
+        .contact-box { display: flex; flex-direction: column; gap: 15px; }
+        .contact-box input, .contact-box textarea { width: 100%; padding: 12px; border-radius: 10px; border: 1px solid var(--border-color); background: var(--bg-color); color: var(--text-color); font-family: inherit; transition: border-color 0.3s; }
+        .contact-box input:focus, .contact-box textarea:focus { outline: none; border-color: var(--primary-color); }
+        .contact-box button { align-self: flex-start; padding: 12px 30px; background: var(--primary-color); color: #fff; border: none; border-radius: 10px; cursor: pointer; font-weight: bold; transition: background 0.3s; }
+        .contact-box button:hover { background: #5a4bcf; }
+
         footer { text-align: center; padding: 20px; background: #2d3436; color: #dfe6e9; font-size: 13px; border-top-left-radius: 30px; border-top-right-radius: 30px; }
 
         .fab-container { position: fixed; bottom: 30px; left: 30px; z-index: 1000; display: flex; flex-direction: column; align-items: center; gap: 15px; }
@@ -243,14 +249,35 @@
             <p data-fa="ما در <strong>سایت ساز</strong> با سال‌ها تجربه در زمینه طراحی وب و میزبانی، آماده‌ایم تا ایده‌های شما را به واقعیت تبدیل کنیم. هدف ما ارائه بهترین کیفیت با مناسب‌ترین قیمت و پشتیبانی واقعی است. اگر به دنبال یک شروع قوی در دنیای وب هستید، ما کنار شما هستیم! ✨" data-en="At <strong>Site Saz</strong>, with years of experience in web design and hosting, we are ready to turn your ideas into reality. Our goal is to provide the best quality at the most reasonable price with real support. If you are looking for a strong start in the world of the web, we are by your side! ✨">ما در <strong>سایت ساز</strong> با سال‌ها تجربه در زمینه طراحی وب و میزبانی، آماده‌ایم تا ایده‌های شما را به واقعیت تبدیل کنیم. هدف ما ارائه بهترین کیفیت با مناسب‌ترین قیمت و پشتیبانی واقعی است. اگر به دنبال یک شروع قوی در دنیای وب هستید، ما کنار شما هستیم! ✨</p>
         </div>
         
+        <!-- بخش پشتیبانی با آیکون‌های حرفه‌ای -->
         <h2 class="section-title reveal" data-fa="پشتیبانی 📞" data-en="Support 📞">پشتیبانی 📞</h2>
         <div class="support-box reveal">
             <p data-fa="برای سفارش، مشاوره یا پیگیری مشکلات، از طریق آیدی‌های زیر با ما در ارتباط باشید:" data-en="For orders, consultation, or tracking issues, contact us via the following IDs:">برای سفارش، مشاوره یا پیگیری مشکلات، از طریق آیدی‌های زیر با ما در ارتباط باشید:</p>
             <div class="support-links">
-                <a href="https://t.me/site_saz1" class="support-item"><span>✈️</span> Telegram: @site_saz1</a>
-                <a href="https://eitaa.com/site_saz1" class="support-item"><span>🟠</span> Eitaa: @site_saz1</a>
-                <a href="https://rubika.ir/site_saz1" class="support-item"><span>🔵</span> Rubika: @site_saz1</a>
+                <a href="https://t.me/site_saz1" class="support-item">
+                    <i class="fa-brands fa-telegram" style="color: #0088cc; font-size: 20px;"></i> Telegram: @site_saz1
+                </a>
+                <a href="https://eitaa.com/site_saz1" class="support-item">
+                    <span style="background: #f39c12; color: white; border-radius: 50%; width: 22px; height: 22px; display: inline-flex; justify-content: center; align-items: center; font-size: 12px; font-weight: bold;">E</span> Eitaa: @site_saz1
+                </a>
+                <a href="https://rubika.ir/site_saz1" class="support-item">
+                    <span style="background: #6c5ce7; color: white; border-radius: 50%; width: 22px; height: 22px; display: inline-flex; justify-content: center; align-items: center; font-size: 12px; font-weight: bold;">R</span> Rubika: @site_saz1
+                </a>
             </div>
+        </div>
+
+        <!-- فرم تماس داخلی -->
+        <h2 class="section-title reveal" data-fa="تماس مستقیم با ما 📩" data-en="Contact Us Directly 📩">تماس مستقیم با ما 📩</h2>
+        <div class="contact-box reveal">
+            <form action="https://api.web3forms.com/submit" method="POST" id="contactForm">
+                <!-- ⚠️ اینجا کلید خودت رو بذار -->
+                <input type="hidden" name="access_key" value="YOUR_ACCESS_KEY_HERE">
+                <input type="text" name="name" placeholder="نام شما" data-fa-placeholder="نام شما" data-en-placeholder="Your Name" required>
+                <input type="email" name="email" placeholder="ایمیل یا شماره تماس" data-fa-placeholder="ایمیل یا شماره تماس" data-en-placeholder="Email or Phone" required>
+                <textarea name="message" rows="4" placeholder="پیام شما..." data-fa-placeholder="پیام شما..." data-en-placeholder="Your Message..." required></textarea>
+                <button type="submit" data-fa="ارسال پیام" data-en="Send Message">ارسال پیام</button>
+                <p id="formStatus" style="display:none; color: #00b894; font-weight: bold; margin-top: 10px;"></p>
+            </form>
         </div>
     </div>
     
@@ -266,13 +293,13 @@
     </div>
 
     <script>
-        // --- ۱. Preloader & Dark Mode ---
+        // --- Preloader & Dark Mode ---
         window.addEventListener('load', () => { const preloader = document.getElementById('preloader'); preloader.style.opacity = '0'; setTimeout(() => { preloader.style.display = 'none'; }, 500); });
         const themeToggleBtn = document.getElementById('theme-toggle'); const currentTheme = localStorage.getItem('theme');
         if (currentTheme) { document.documentElement.setAttribute('data-theme', currentTheme); if (currentTheme === 'dark') themeToggleBtn.textContent = '☀️'; }
         themeToggleBtn.addEventListener('click', () => { let theme = document.documentElement.getAttribute('data-theme'); if (theme === 'dark') { document.documentElement.setAttribute('data-theme', 'light'); localStorage.setItem('theme', 'light'); themeToggleBtn.textContent = '🌙'; } else { document.documentElement.setAttribute('data-theme', 'dark'); localStorage.setItem('theme', 'dark'); themeToggleBtn.textContent = '☀️'; } });
 
-        // --- ۲. Language Switcher (FA/EN) ---
+        // --- Language Switcher ---
         const langToggleBtn = document.getElementById('lang-toggle');
         const currentLang = localStorage.getItem('lang') || 'fa';
 
@@ -282,27 +309,26 @@
             
             document.querySelectorAll('[data-fa]').forEach(el => {
                 if(el.tagName === 'INPUT' || el.tagName === 'TEXTAREA') {
-                    el.placeholder = el.getAttribute(`data-${lang}`);
+                    el.placeholder = el.getAttribute(`data-${lang}-placeholder`);
                 } else {
                     el.innerHTML = el.getAttribute(`data-${lang}`);
                 }
+            });
+            document.querySelectorAll('input[data-fa-placeholder]').forEach(el => {
+                el.placeholder = el.getAttribute(`data-${lang}-placeholder`);
+            });
+            document.querySelectorAll('textarea[data-fa-placeholder]').forEach(el => {
+                el.placeholder = el.getAttribute(`data-${lang}-placeholder`);
             });
             
             langToggleBtn.textContent = lang === 'fa' ? 'EN' : 'فا';
             localStorage.setItem('lang', lang);
         }
 
-        // Initial load
         if (currentLang === 'en') { setLanguage('en'); } else { langToggleBtn.textContent = 'EN'; }
+        langToggleBtn.addEventListener('click', () => { const newLang = document.documentElement.lang === 'fa' ? 'en' : 'fa'; setLanguage(newLang); resetTypewriter(); });
 
-        langToggleBtn.addEventListener('click', () => {
-            const newLang = document.documentElement.lang === 'fa' ? 'en' : 'fa';
-            setLanguage(newLang);
-            // Typewriter needs reset to use English texts
-            resetTypewriter();
-        });
-
-        // --- ۳. Typewriter (Multilingual) ---
+        // --- Typewriter ---
         let texts = []; let count = 0, index = 0, currentText = '', letter = '', typeTimeout;
         function resetTypewriter() {
             clearTimeout(typeTimeout);
@@ -319,57 +345,66 @@
             currentText = texts[count];
             letter = currentText.slice(0, ++index);
             document.getElementById('typewriter').textContent = letter;
-            if (letter.length === currentText.length) {
-                count++; index = 0;
-                typeTimeout = setTimeout(type, 2000);
-            } else {
-                typeTimeout = setTimeout(type, 100);
-            }
+            if (letter.length === currentText.length) { count++; index = 0; typeTimeout = setTimeout(type, 2000); } else { typeTimeout = setTimeout(type, 100); }
         }
-        resetTypewriter(); // Start
+        resetTypewriter();
 
-        // --- ۴. Live USD Price ---
+        // --- Live USD Price ---
         async function fetchUsdRate() {
             try {
-                // Fetching from a free API (may require VPN in Iran, but works on GitHub servers)
-                const response = await fetch('https://open.er-api.com/v6/latest/USD');
-                const data = await response.json();
-                const irrRate = data.rates.IRR; // Free market rate is usually different, this is official rate. 
-                // For better accuracy, we use a simpler calculation based on current market (~600,000 Toman per USD)
-                // To keep it simple and always working, let's use a static approximate rate or a specific API if available.
-                // For now, let's use a realistic market rate variable (you can update this manually if API fails).
-                const marketRate = 600000; // Approx Toman per USD (Update if needed)
-                
+                const marketRate = 600000; // Approx Toman per USD
                 document.querySelectorAll('.usd-price').forEach(el => {
                     const irrPrice = parseFloat(el.getAttribute('data-irr'));
-                    const tomanPrice = irrPrice; // Since our prices are in Toman
-                    const usdPrice = (tomanPrice / marketRate).toFixed(2);
+                    const usdPrice = (irrPrice / marketRate).toFixed(2);
                     el.textContent = `~ $${usdPrice} USD`;
                 });
-            } catch (error) {
-                console.log("Exchange API failed, using fallback.");
-                // Fallback if API is blocked
-                document.querySelectorAll('.usd-price').forEach(el => {
-                    const irrPrice = parseFloat(el.getAttribute('data-irr'));
-                    const usdPrice = (irrPrice / 600000).toFixed(2);
-                    el.textContent = `~ $${usdPrice} USD`;
-                });
-            }
+            } catch (error) { console.log("Exchange API failed"); }
         }
         fetchUsdRate();
 
-        // --- ۵. Particles ---
+        // --- Particles & 3D Tilt & Scroll Reveal & FAB ---
         const canvas = document.getElementById('particles-js'); const ctx = canvas.getContext('2d'); let particlesArray = []; canvas.width = window.innerWidth; canvas.height = document.querySelector('.hero').offsetHeight;
         class Particle { constructor() { this.x = Math.random() * canvas.width; this.y = canvas.height; this.size = Math.random() * 3 + 1; this.speedY = Math.random() * 1.5 + 0.5; this.speedX = (Math.random() - 0.5) * 0.5; this.opacity = Math.random() * 0.5 + 0.2; } update() { this.y -= this.speedY; this.x += this.speedX; if (this.y < 0) { this.y = canvas.height; this.x = Math.random() * canvas.width; } } draw() { ctx.fillStyle = `rgba(255, 255, 255, ${this.opacity})`; ctx.beginPath(); ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2); ctx.fill(); } }
         for (let i = 0; i < 50; i++) particlesArray.push(new Particle());
         function animateParticles() { ctx.clearRect(0, 0, canvas.width, canvas.height); particlesArray.forEach(p => { p.update(); p.draw(); }); requestAnimationFrame(animateParticles); } animateParticles();
 
-        // --- ۶. 3D Tilt & Scroll Reveal ---
         const cards = document.querySelectorAll('.tilt'); cards.forEach(card => { card.addEventListener('mousemove', (e) => { const rect = card.getBoundingClientRect(); const x = e.clientX - rect.left; const y = e.clientY - rect.top; const centerX = rect.width / 2; const centerY = rect.height / 2; const rotateX = ((y - centerY) / centerY) * -10; const rotateY = ((x - centerX) / centerX) * 10; card.style.transform = `perspective(1000px) rotateX(${rotateX}deg) rotateY(${rotateY}deg) scale3d(1.02, 1.02, 1.02)`; }); card.addEventListener('mouseleave', () => { card.style.transform = `perspective(1000px) rotateX(0deg) rotateY(0deg) scale3d(1, 1, 1)`; }); });
         function reveal() { var reveals = document.querySelectorAll(".reveal"); for (var i = 0; i < reveals.length; i++) { var windowHeight = window.innerHeight; var elementTop = reveals[i].getBoundingClientRect().top; if (elementTop < windowHeight - 100) reveals[i].classList.add("active"); } } window.addEventListener("scroll", reveal); reveal();
-
-        // --- ۷. FAB ---
         document.getElementById('fabMain').addEventListener('click', function(e) { e.preventDefault(); document.getElementById('fabContainer').classList.toggle('active'); });
+    
+        // --- Contact Form AJAX ---
+        const form = document.getElementById('contactForm');
+        const formStatus = document.getElementById('formStatus');
+        form.addEventListener('submit', function(e) {
+            e.preventDefault();
+            const formData = new FormData(form);
+            const object = Object.fromEntries(formData);
+            const json = JSON.stringify(object);
+            formStatus.style.display = 'block';
+            formStatus.textContent = 'در حال ارسال... / Sending...';
+            formStatus.style.color = '#6c5ce7';
+
+            fetch('https://api.web3forms.com/submit', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+                body: json
+            })
+            .then(async (response) => {
+                let json = await response.json();
+                if (response.status == 200) {
+                    formStatus.textContent = 'پیام شما با موفقیت ارسال شد! / Message sent successfully!';
+                    formStatus.style.color = '#00b894';
+                    form.reset();
+                } else {
+                    formStatus.textContent = json.message;
+                    formStatus.style.color = '#d63031';
+                }
+            })
+            .catch(error => {
+                formStatus.textContent = 'خطا در ارسال! / Error sending!';
+                formStatus.style.color = '#d63031';
+            });
+        });
     </script>
 </body>
 </html>
