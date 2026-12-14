@@ -6,10 +6,7 @@
     <title>سایت ساز | بهترین سرویس طراحی سایت و هاست</title>
     
     <link rel="icon" type="image/jpeg" href="preview.jpg">
-    
-    <!-- فونت جدید و مدرن استعداد (Estedad) -->
     <link href="https://cdn.jsdelivr.net/gh/aminabedi68/Estedad@v6.1/dist/font-face.css" rel="stylesheet" type="text/css" />
-    
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     
     <meta property="og:title" content="سایت ساز | بهترین سرویس طراحی سایت و هاست">
@@ -17,7 +14,7 @@
     <meta property="og:image" content="https://sitesaz277-source.github.io/preview.jpg">
     <meta property="og:type" content="website">
 
-    <!-- کد ثبت گوگل -->
+    <!-- کد ثبت گوگل (دست نزن!) -->
     <meta name="google-site-verification" content="PsGFicwlm8Y_eb_uEx8ZZiYsIm8dShp16SRsou5nK4o" />
 
     <style>
@@ -30,40 +27,24 @@
             --bg-color: #1a1a2e; --text-color: #e0e0e0; --card-bg: #16213e; --header-bg: #16213e;
             --text-muted: #a0a0a0; --shadow: 0 5px 15px rgba(0,0,0,0.3); --border-color: #2a3b5c;
         }
-
-        /* اسکرول نرم برای کل سایت */
         html { scroll-behavior: smooth; }
-        
-        /* تغییر فونت به استعداد */
         * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Estedad', 'Vazirmatn', sans-serif; }
         body { background-color: var(--bg-color); color: var(--text-color); line-height: 1.6; transition: background-color 0.3s, color 0.3s; overflow-x: hidden; }
         
-        /* استایل‌های هدر و منو */
         header { background: var(--header-bg); padding: 15px 20px; box-shadow: var(--shadow); display: flex; justify-content: space-between; align-items: center; position: sticky; top: 0; z-index: 100; transition: background-color 0.3s; }
         .logo { font-size: 24px; font-weight: 800; display: flex; align-items: center; gap: 8px; }
-        
-        /* افکت گرادیانت روی لوگو */
-        .logo span { 
-            background: linear-gradient(45deg, #6c5ce7, #a29bfe, #00b894); 
-            -webkit-background-clip: text; 
-            -webkit-text-fill-color: transparent; 
-            font-weight: 900;
-        }
+        .logo span { background: linear-gradient(45deg, #6c5ce7, #a29bfe, #00b894); -webkit-background-clip: text; -webkit-text-fill-color: transparent; font-weight: 900; }
         .logo img { width: 35px; height: 35px; border-radius: 50%; object-fit: cover; box-shadow: 0 2px 5px rgba(0,0,0,0.2); }
-        
-        /* منوی وسط هدر */
         .main-nav { display: flex; gap: 25px; }
         .main-nav a { text-decoration: none; color: var(--text-color); font-weight: 600; font-size: 15px; transition: color 0.3s; position: relative; }
         .main-nav a:hover { color: var(--primary-color); }
         .main-nav a::after { content: ''; position: absolute; bottom: -5px; left: 0; width: 0; height: 2px; background: var(--primary-color); transition: width 0.3s; }
         .main-nav a:hover::after { width: 100%; }
-
         .header-controls { display: flex; gap: 10px; align-items: center; }
         .theme-toggle, .lang-toggle { background: none; border: 1px solid var(--border-color); border-radius: 8px; padding: 5px 10px; font-size: 14px; font-weight: bold; color: var(--text-color); cursor: pointer; transition: transform 0.3s, background 0.3s; }
         .theme-toggle { font-size: 20px; border: none; padding: 0; }
         .lang-toggle:hover, .theme-toggle:hover { transform: scale(1.1); background: var(--border-color); }
 
-        /* بقیه استایل‌ها (هیرو، کارت‌ها و ...) */
         #preloader { position: fixed; top: 0; left: 0; width: 100%; height: 100%; background-color: #1a1a2e; z-index: 99999; display: flex; flex-direction: column; justify-content: center; align-items: center; transition: opacity 0.5s ease, visibility 0.5s ease; }
         .loader-ring { width: 60px; height: 60px; border: 5px solid rgba(108, 92, 231, 0.3); border-top-color: #6c5ce7; border-radius: 50%; animation: spin 1s linear infinite; margin-bottom: 20px; }
         .loader-text { color: #fff; font-size: 16px; font-weight: bold; letter-spacing: 2px; animation: pulse 1.5s infinite; }
@@ -101,16 +82,37 @@
         .card.featured { border: 2px solid var(--primary-color); transform: scale(1.05); z-index: 2; }
         .card.featured:hover { transform: scale(1.07); }
 
-        /* افکت نورانی برای دکمه‌ها */
         .btn { display: inline-block; width: 100%; padding: 14px; background: var(--primary-color); color: #fff; text-decoration: none; border-radius: 12px; font-weight: bold; transition: all 0.3s; border: none; cursor: pointer; font-size: 16px; transform: translateZ(15px); box-shadow: 0 4px 10px rgba(108, 92, 231, 0.3); }
         .btn:hover { background: #5a4bcf; box-shadow: 0 6px 20px rgba(108, 92, 231, 0.6); transform: translateY(-3px) translateZ(15px); }
         .btn-outline { background: transparent; border: 2px solid var(--primary-color); color: var(--primary-color); box-shadow: none; }
         .btn-outline:hover { background: var(--primary-color); color: #fff; box-shadow: 0 6px 20px rgba(108, 92, 231, 0.6); }
 
-        .about-box, .support-box, .contact-box { background: var(--card-bg); border-radius: 20px; padding: 30px; margin-bottom: 40px; box-shadow: var(--shadow); border: 1px solid var(--border-color); }
+        .about-box, .support-box, .contact-box, .blog-box, .faq-box, .newsletter-box { background: var(--card-bg); border-radius: 20px; padding: 30px; margin-bottom: 40px; box-shadow: var(--shadow); border: 1px solid var(--border-color); }
         .support-links { display: flex; flex-direction: column; gap: 10px; margin-top: 15px; }
         .support-item { display: flex; align-items: center; gap: 15px; background: var(--bg-color); padding: 12px 15px; border-radius: 10px; text-decoration: none; color: var(--text-color); font-weight: bold; transition: background 0.2s, transform 0.2s; }
         .support-item:hover { background: var(--border-color); transform: translateX(-5px); }
+        
+        /* استایل وبلاگ */
+        .blog-box { display: flex; flex-direction: column; gap: 20px; }
+        .blog-post { border-bottom: 1px solid var(--border-color); padding-bottom: 15px; }
+        .blog-post:last-child { border-bottom: none; }
+        .blog-post h4 { font-size: 18px; margin-bottom: 5px; color: var(--primary-color); }
+        .blog-post p { font-size: 14px; color: var(--text-muted); }
+        .blog-post a { color: var(--primary-color); text-decoration: none; font-weight: bold; font-size: 13px; }
+
+        /* استایل سوالات متداول (FAQ) */
+        .faq-box { display: flex; flex-direction: column; gap: 10px; }
+        .faq-item { background: var(--bg-color); border-radius: 10px; overflow: hidden; }
+        .faq-question { width: 100%; padding: 15px; text-align: right; background: none; border: none; font-size: 16px; font-weight: bold; color: var(--text-color); cursor: pointer; display: flex; justify-content: space-between; align-items: center; font-family: inherit; }
+        .faq-question::after { content: '+'; font-size: 20px; color: var(--primary-color); transition: transform 0.3s; }
+        .faq-item.active .faq-question::after { transform: rotate(45deg); }
+        .faq-answer { padding: 0 15px; max-height: 0; overflow: hidden; transition: max-height 0.3s ease-out, padding 0.3s ease-out; font-size: 14px; color: var(--text-muted); }
+        .faq-item.active .faq-answer { max-height: 200px; padding-bottom: 15px; }
+
+        /* استایل خبرنامه */
+        .newsletter-box { display: flex; flex-direction: column; gap: 15px; align-items: center; text-align: center; }
+        .newsletter-box input { width: 100%; max-width: 400px; padding: 14px; border-radius: 10px; border: 1px solid var(--border-color); background: var(--bg-color); color: var(--text-color); font-family: inherit; }
+        .newsletter-box button { padding: 12px 30px; background: var(--primary-color); color: #fff; border: none; border-radius: 10px; cursor: pointer; font-weight: bold; transition: background 0.3s; }
         
         .contact-box { display: flex; flex-direction: column; gap: 15px; }
         .contact-box input, .contact-box textarea { width: 100%; padding: 14px; border-radius: 10px; border: 1px solid var(--border-color); background: var(--bg-color); color: var(--text-color); font-family: inherit; transition: border-color 0.3s; }
@@ -131,7 +133,7 @@
         @keyframes floatAnim { 0% { transform: translateY(0); } 50% { transform: translateY(-10px); } 100% { transform: translateY(0); } }
 
         @media (max-width: 768px) { 
-            .main-nav { display: none; } /* در موبایل منو مخفی میشه */
+            .main-nav { display: none; } 
             .hero h1 { font-size: 24px; } .card { flex: 1 1 100%; } .card.featured { transform: scale(1); }
             .card.featured:hover { transform: translateY(-5px); }
             .fab-container { bottom: 20px; left: 20px; } .fab-main { width: 50px; height: 50px; font-size: 24px; } .fab-option { width: 40px; height: 40px; font-size: 18px; } 
@@ -151,7 +153,6 @@
             <span data-fa="سایت ساز" data-en="Site Saz">سایت ساز</span>
         </div>
         
-        <!-- منوی ناوبری جدید -->
         <nav class="main-nav">
             <a href="#websites" data-fa="خرید سایت" data-en="Buy Website">خرید سایت</a>
             <a href="#hosts" data-fa="خرید هاست" data-en="Buy Hosting">خرید هاست</a>
@@ -173,7 +174,7 @@
     </div>
     
     <div class="container">
-        <!-- آیدی websites اضافه شد -->
+        <!-- بخش سایت‌ها -->
         <h2 id="websites" class="section-title reveal" data-fa="پکیج‌های طراحی سایت 🌐" data-en="Website Design Packages 🌐">پکیج‌های طراحی سایت 🌐</h2>
         <div class="cards-wrapper reveal">
             <div class="card tilt">
@@ -209,7 +210,7 @@
             </div>
         </div>
 
-        <!-- آیدی hosts اضافه شد -->
+        <!-- بخش هاست‌ها -->
         <h2 id="hosts" class="section-title reveal" data-fa="پکیج‌های هاست پرسرعت ☁️" data-en="High-Speed Hosting Packages ☁️">پکیج‌های هاست پرسرعت ☁️</h2>
         <div class="cards-wrapper reveal" style="margin-bottom: 50px;">
             <div class="card tilt" style="flex: 1 1 300px;">
@@ -234,55 +235,60 @@
             </div>
         </div>
 
-        <h2 class="section-title reveal" data-fa="نمونه کارهای ما 💼" data-en="Our Portfolio 💼">نمونه کارهای ما 💼</h2>
-        <div class="cards-wrapper reveal" style="margin-bottom: 50px;">
-            <div class="card tilt" style="flex: 1 1 250px; padding: 0; overflow: hidden; cursor: pointer;">
-                <img src="work1.png" alt="سایت فروشگاهی" style="width: 100%; height: 180px; object-fit: cover;">
-                <div style="padding: 15px;">
-                    <h3 style="font-size: 16px; margin-bottom: 5px;" data-fa="سایت فروشگاهی" data-en="E-commerce Website">سایت فروشگاهی</h3>
-                    <p style="font-size: 12px; color: var(--text-muted);" data-fa="طراحی مدرن و واکنش‌گرا" data-en="Modern and responsive design">طراحی مدرن و واکنش‌گرا</p>
-                </div>
+        <!-- وبلاگ (جدید) -->
+        <h2 class="section-title reveal" data-fa="مقالات و آموزش‌ها 📝" data-en="Blog & Articles 📝">مقالات و آموزش‌ها 📝</h2>
+        <div class="blog-box reveal">
+            <div class="blog-post">
+                <h4 data-fa="چرا داشتن سایت برای کسب‌وکار ضروری است؟" data-en="Why is having a website essential for business?">چرا داشتن سایت برای کسب‌وکار ضروری است؟</h4>
+                <p data-fa="در دنیای امروز، اولین جایی که مشتری شما را پیدا می‌کند، اینترنت است. داشتن یک سایت حرفه‌ای اعتماد را جلب می‌کند." data-en="In today's world, the first place your customer finds you is the internet. Having a professional website builds trust.">در دنیای امروز، اولین جایی که مشتری شما را پیدا می‌کند، اینترنت است. داشتن یک سایت حرفه‌ای اعتماد را جلب می‌کند.</p>
             </div>
-            <div class="card tilt" style="flex: 1 1 250px; padding: 0; overflow: hidden; cursor: pointer;">
-                <img src="work2.png" alt="سایت شرکتی" style="width: 100%; height: 180px; object-fit: cover;">
-                <div style="padding: 15px;">
-                    <h3 style="font-size: 16px; margin-bottom: 5px;" data-fa="سایت شرکتی" data-en="Corporate Website">سایت شرکتی</h3>
-                    <p style="font-size: 12px; color: var(--text-muted);" data-fa="نمایش حرفه‌ای خدمات" data-en="Professional display of services">نمایش حرفه‌ای خدمات</p>
-                </div>
+            <div class="blog-post">
+                <h4 data-fa="تفاوت هاست اشتراکی و اختصاصی چیست؟" data-en="What is the difference between shared and dedicated hosting?">تفاوت هاست اشتراکی و اختصاصی چیست؟</h4>
+                <p data-fa="هاست اشتراکی برای شروع عالی است، اما اگر سایت شما پربازدید شود، هاست اختصاصی سرعت و امنیت بیشتری می‌دهد." data-en="Shared hosting is great for starting out, but if your site gets high traffic, dedicated hosting provides more speed and security.">هاست اشتراکی برای شروع عالی است، اما اگر سایت شما پربازدید شود، هاست اختصاصی سرعت و امنیت بیشتری می‌دهد.</p>
             </div>
-            <div class="card tilt" style="flex: 1 1 250px; padding: 0; overflow: hidden; cursor: pointer;">
-                <img src="work3.png" alt="سایت شخصی" style="width: 100%; height: 180px; object-fit: cover;">
-                <div style="padding: 15px;">
-                    <h3 style="font-size: 16px; margin-bottom: 5px;" data-fa="سایت شخصی" data-en="Personal Website">سایت شخصی</h3>
-                    <p style="font-size: 12px; color: var(--text-muted);" data-fa="وبلاگ و رزومه شخصی" data-en="Blog and personal resume">وبلاگ و رزومه شخصی</p>
-                </div>
+            <div class="blog-post">
+                <h4 data-fa="چطور یک سایت اقتصادی و مقرون‌به‌صرفه بسازیم؟" data-en="How to build an economical and affordable website?">چطور یک سایت اقتصادی و مقرون‌به‌صرفه بسازیم؟</h4>
+                <p data-fa="با انتخاب پکیج‌های مناسب و استفاده از قالب‌های آماده می‌توانید با هزینه کم، یک سایت کاربردی داشته باشید." data-en="By choosing the right packages and using ready-made templates, you can have a functional website at a low cost.">با انتخاب پکیج‌های مناسب و استفاده از قالب‌های آماده می‌توانید با هزینه کم، یک سایت کاربردی داشته باشید.</p>
             </div>
         </div>
 
-        <h2 class="section-title reveal" data-fa="چرا به ما اعتماد کنید؟ 🛡️" data-en="Why Trust Us? 🛡️">چرا به ما اعتماد کنید؟ 🛡️</h2>
-        <div class="cards-wrapper reveal" style="margin-bottom: 40px;">
-            <div class="card tilt" style="flex: 1 1 200px; padding: 20px;">
-                <div class="card-icon" style="font-size: 35px;">⚡</div>
-                <h3 style="font-size: 16px;" data-fa="تحویل فوری" data-en="Fast Delivery">تحویل فوری</h3>
-                <p style="font-size: 13px;" data-fa="سایت شما بلافاصله بعد از تایید پرداخت تحویل داده می‌شود." data-en="Your website will be delivered immediately after payment confirmation.">سایت شما بلافاصله بعد از تایید پرداخت تحویل داده می‌شود.</p>
+        <!-- سوالات متداول (جدید) -->
+        <h2 class="section-title reveal" data-fa="سوالات متداول ❓" data-en="Frequently Asked Questions ❓">سوالات متداول ❓</h2>
+        <div class="faq-box reveal">
+            <div class="faq-item">
+                <button class="faq-question" data-fa="چگونه سفارش خود را ثبت کنم؟" data-en="How do I place an order?">چگونه سفارش خود را ثبت کنم؟</button>
+                <div class="faq-answer"><p data-fa="کافیست روی دکمه خرید پکیج مورد نظر کلیک کنید، سپس مبلغ را واریز کرده و کد مشتری خود را در تلگرام برای ما ارسال کنید." data-en="Simply click the buy button for your desired package, then transfer the amount and send your customer code to us on Telegram.">کافیست روی دکمه خرید پکیج مورد نظر کلیک کنید، سپس مبلغ را واریز کرده و کد مشتری خود را در تلگرام برای ما ارسال کنید.</p></div>
             </div>
-            <div class="card tilt" style="flex: 1 1 200px; padding: 20px;">
-                <div class="card-icon" style="font-size: 35px;">🔒</div>
-                <h3 style="font-size: 16px;" data-fa="پرداخت امن" data-en="Secure Payment">پرداخت امن</h3>
-                <p style="font-size: 13px;" data-fa="تمامی تراکنش‌ها با بالاترین سطح امنیت انجام می‌شود." data-en="All transactions are performed with the highest level of security.">تمامی تراکنش‌ها با بالاترین سطح امنیت انجام می‌شود.</p>
+            <div class="faq-item">
+                <button class="faq-question" data-fa="آیا پس از خرید، پشتیبانی دارم؟" data-en="Do I have support after purchase?">آیا پس از خرید، پشتیبانی دارم؟</button>
+                <div class="faq-answer"><p data-fa="بله، تیم پشتیبانی ما به صورت ۲۴ ساعته در تلگرام، روبیکا و ایتا پاسخگوی شماست." data-en="Yes, our support team is available 24/7 on Telegram, Rubika, and Eitaa.">بله، تیم پشتیبانی ما به صورت ۲۴ ساعته در تلگرام، روبیکا و ایتا پاسخگوی شماست.</p></div>
             </div>
-            <div class="card tilt" style="flex: 1 1 200px; padding: 20px;">
-                <div class="card-icon" style="font-size: 35px;">🤝</div>
-                <h3 style="font-size: 16px;" data-fa="پشتیبانی ۲۴ ساعته" data-en="24/7 Support">پشتیبانی ۲۴ ساعته</h3>
-                <p style="font-size: 13px;" data-fa="حتی بعد از تحویل سایت، در کنار شما هستیم." data-en="We are by your side even after website delivery.">حتی بعد از تحویل سایت، در کنار شما هستیم.</p>
+            <div class="faq-item">
+                <button class="faq-question" data-fa="چه مدت طول می‌کشد سایت من آماده شود؟" data-en="How long does it take for my website to be ready?">چه مدت طول می‌کشد سایت من آماده شود؟</button>
+                <div class="faq-answer"><p data-fa="بسته به نوع پکیج، بین ۳ تا ۱۰ روز کاری زمان می‌برد." data-en="Depending on the package type, it takes between 3 to 10 business days.">بسته به نوع پکیج، بین ۳ تا ۱۰ روز کاری زمان می‌برد.</p></div>
             </div>
         </div>
 
+        <!-- خبرنامه (جدید) -->
+        <h2 class="section-title reveal" data-fa="عضویت در خبرنامه 📧" data-en="Newsletter Subscription 📧">عضویت در خبرنامه 📧</h2>
+        <div class="newsletter-box reveal">
+            <p data-fa="با عضویت در خبرنامه، از تخفیف‌ها و مقالات جدید باخبر شوید." data-en="Subscribe to our newsletter to stay informed about discounts and new articles.">با عضویت در خبرنامه، از تخفیف‌ها و مقالات جدید باخبر شوید.</p>
+            <form action="https://api.web3forms.com/submit" method="POST" id="newsletterForm">
+                <input type="hidden" name="access_key" value="4e77c81b-4ffa-407b-a02e-f2c0a43d0b2d">
+                <input type="hidden" name="subject" value="عضویت جدید در خبرنامه سایت ساز">
+                <input type="email" name="email" placeholder="ایمیل خود را وارد کنید" data-fa-placeholder="ایمیل خود را وارد کنید" data-en-placeholder="Enter your email" required>
+                <button type="submit" data-fa="عضویت" data-en="Subscribe">عضویت</button>
+                <p id="newsletterStatus" style="display:none; color: #00b894; font-weight: bold; margin-top: 10px;"></p>
+            </form>
+        </div>
+
+        <!-- درباره ما -->
         <h2 class="section-title reveal" data-fa="درباره ما 🤝" data-en="About Us 🤝">درباره ما 🤝</h2>
         <div class="about-box reveal">
             <p data-fa="ما در <strong>سایت ساز</strong> با سال‌ها تجربه در زمینه طراحی وب و میزبانی، آماده‌ایم تا ایده‌های شما را به واقعیت تبدیل کنیم. هدف ما ارائه بهترین کیفیت با مناسب‌ترین قیمت و پشتیبانی واقعی است. اگر به دنبال یک شروع قوی در دنیای وب هستید، ما کنار شما هستیم! ✨" data-en="At <strong>Site Saz</strong>, with years of experience in web design and hosting, we are ready to turn your ideas into reality. Our goal is to provide the best quality at the most reasonable price with real support. If you are looking for a strong start in the world of the web, we are by your side! ✨">ما در <strong>سایت ساز</strong> با سال‌ها تجربه در زمینه طراحی وب و میزبانی، آماده‌ایم تا ایده‌های شما را به واقعیت تبدیل کنیم. هدف ما ارائه بهترین کیفیت با مناسب‌ترین قیمت و پشتیبانی واقعی است. اگر به دنبال یک شروع قوی در دنیای وب هستید، ما کنار شما هستیم! ✨</p>
         </div>
         
+        <!-- پشتیبانی -->
         <h2 class="section-title reveal" data-fa="پشتیبانی 📞" data-en="Support 📞">پشتیبانی 📞</h2>
         <div class="support-box reveal">
             <p data-fa="برای سفارش، مشاوره یا پیگیری مشکلات، از طریق آیدی‌های زیر با ما در ارتباط باشید:" data-en="For orders, consultation, or tracking issues, contact us via the following IDs:">برای سفارش، مشاوره یا پیگیری مشکلات، از طریق آیدی‌های زیر با ما در ارتباط باشید:</p>
@@ -293,7 +299,7 @@
             </div>
         </div>
 
-        <!-- آیدی contact اضافه شد -->
+        <!-- تماس مستقیم -->
         <h2 id="contact" class="section-title reveal" data-fa="تماس مستقیم با ما 📩" data-en="Contact Us Directly 📩">تماس مستقیم با ما 📩</h2>
         <div class="contact-box reveal">
             <form action="https://api.web3forms.com/submit" method="POST" id="contactForm">
@@ -365,16 +371,30 @@
         function reveal() { var reveals = document.querySelectorAll(".reveal"); for (var i = 0; i < reveals.length; i++) { var windowHeight = window.innerHeight; var elementTop = reveals[i].getBoundingClientRect().top; if (elementTop < windowHeight - 100) reveals[i].classList.add("active"); } } window.addEventListener("scroll", reveal); reveal();
         document.getElementById('fabMain').addEventListener('click', function(e) { e.preventDefault(); document.getElementById('fabContainer').classList.toggle('active'); });
     
-        const form = document.getElementById('contactForm');
-        const formStatus = document.getElementById('formStatus');
-        form.addEventListener('submit', function(e) {
-            e.preventDefault();
-            const json = JSON.stringify(Object.fromEntries(new FormData(form)));
-            formStatus.style.display = 'block'; formStatus.textContent = 'در حال ارسال...'; formStatus.style.color = '#6c5ce7';
-            fetch('https://api.web3forms.com/submit', { method: 'POST', headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' }, body: json })
-            .then(async (res) => { let json = await res.json(); if (res.status == 200) { formStatus.textContent = 'پیام شما با موفقیت ارسال شد!'; formStatus.style.color = '#00b894'; form.reset(); } else { formStatus.textContent = json.message; formStatus.style.color = '#d63031'; } })
-            .catch(err => { formStatus.textContent = 'خطا در ارسال!'; formStatus.style.color = '#d63031'; });
+        // اسکریپت سوالات متداول
+        document.querySelectorAll('.faq-question').forEach(button => {
+            button.addEventListener('click', () => {
+                const faqItem = button.parentElement;
+                faqItem.classList.toggle('active');
+            });
         });
+
+        // اسکریپت فرم‌ها (تماس و خبرنامه)
+        function handleForm(formId, statusId, successMessage) {
+            const form = document.getElementById(formId);
+            const status = document.getElementById(statusId);
+            if(!form) return;
+            form.addEventListener('submit', function(e) {
+                e.preventDefault();
+                const json = JSON.stringify(Object.fromEntries(new FormData(form)));
+                status.style.display = 'block'; status.textContent = 'در حال ارسال...'; status.style.color = '#6c5ce7';
+                fetch('https://api.web3forms.com/submit', { method: 'POST', headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' }, body: json })
+                .then(async (res) => { let data = await res.json(); if (res.status == 200) { status.textContent = successMessage; status.style.color = '#00b894'; form.reset(); } else { status.textContent = data.message; status.style.color = '#d63031'; } })
+                .catch(err => { status.textContent = 'خطا در ارسال!'; status.style.color = '#d63031'; });
+            });
+        }
+        handleForm('contactForm', 'formStatus', 'پیام شما با موفقیت ارسال شد!');
+        handleForm('newsletterForm', 'newsletterStatus', 'عضویت شما با موفقیت ثبت شد!');
     </script>
 </body>
 </html>
