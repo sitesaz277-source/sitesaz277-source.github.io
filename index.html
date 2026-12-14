@@ -6,13 +6,18 @@
     <title>سایت ساز | بهترین سرویس طراحی سایت و هاست</title>
     
     <link rel="icon" type="image/jpeg" href="preview.jpg">
-    <link href="https://cdn.jsdelivr.net/gh/rastikerdar/vazirmatn@v33.003/Vazirmatn-font-face.css" rel="stylesheet" type="text/css" />
+    
+    <!-- فونت جدید و مدرن استعداد (Estedad) -->
+    <link href="https://cdn.jsdelivr.net/gh/aminabedi68/Estedad@v6.1/dist/font-face.css" rel="stylesheet" type="text/css" />
+    
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     
     <meta property="og:title" content="سایت ساز | بهترین سرویس طراحی سایت و هاست">
     <meta property="og:description" content="طراحی انواع سایت‌های فروشگاهی و شخصی با بهترین کیفیت و قیمت">
     <meta property="og:image" content="https://sitesaz277-source.github.io/preview.jpg">
     <meta property="og:type" content="website">
+
+    <!-- کد ثبت گوگل -->
     <meta name="google-site-verification" content="PsGFicwlm8Y_eb_uEx8ZZiYsIm8dShp16SRsou5nK4o" />
 
     <style>
@@ -25,43 +30,64 @@
             --bg-color: #1a1a2e; --text-color: #e0e0e0; --card-bg: #16213e; --header-bg: #16213e;
             --text-muted: #a0a0a0; --shadow: 0 5px 15px rgba(0,0,0,0.3); --border-color: #2a3b5c;
         }
-        * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Vazirmatn', sans-serif; }
-        body { background-color: var(--bg-color); color: var(--text-color); line-height: 1.6; transition: background-color 0.3s, color 0.3s; overflow-x: hidden; }
-        html[lang="en"] * { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; }
 
+        /* اسکرول نرم برای کل سایت */
+        html { scroll-behavior: smooth; }
+        
+        /* تغییر فونت به استعداد */
+        * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Estedad', 'Vazirmatn', sans-serif; }
+        body { background-color: var(--bg-color); color: var(--text-color); line-height: 1.6; transition: background-color 0.3s, color 0.3s; overflow-x: hidden; }
+        
+        /* استایل‌های هدر و منو */
+        header { background: var(--header-bg); padding: 15px 20px; box-shadow: var(--shadow); display: flex; justify-content: space-between; align-items: center; position: sticky; top: 0; z-index: 100; transition: background-color 0.3s; }
+        .logo { font-size: 24px; font-weight: 800; display: flex; align-items: center; gap: 8px; }
+        
+        /* افکت گرادیانت روی لوگو */
+        .logo span { 
+            background: linear-gradient(45deg, #6c5ce7, #a29bfe, #00b894); 
+            -webkit-background-clip: text; 
+            -webkit-text-fill-color: transparent; 
+            font-weight: 900;
+        }
+        .logo img { width: 35px; height: 35px; border-radius: 50%; object-fit: cover; box-shadow: 0 2px 5px rgba(0,0,0,0.2); }
+        
+        /* منوی وسط هدر */
+        .main-nav { display: flex; gap: 25px; }
+        .main-nav a { text-decoration: none; color: var(--text-color); font-weight: 600; font-size: 15px; transition: color 0.3s; position: relative; }
+        .main-nav a:hover { color: var(--primary-color); }
+        .main-nav a::after { content: ''; position: absolute; bottom: -5px; left: 0; width: 0; height: 2px; background: var(--primary-color); transition: width 0.3s; }
+        .main-nav a:hover::after { width: 100%; }
+
+        .header-controls { display: flex; gap: 10px; align-items: center; }
+        .theme-toggle, .lang-toggle { background: none; border: 1px solid var(--border-color); border-radius: 8px; padding: 5px 10px; font-size: 14px; font-weight: bold; color: var(--text-color); cursor: pointer; transition: transform 0.3s, background 0.3s; }
+        .theme-toggle { font-size: 20px; border: none; padding: 0; }
+        .lang-toggle:hover, .theme-toggle:hover { transform: scale(1.1); background: var(--border-color); }
+
+        /* بقیه استایل‌ها (هیرو، کارت‌ها و ...) */
         #preloader { position: fixed; top: 0; left: 0; width: 100%; height: 100%; background-color: #1a1a2e; z-index: 99999; display: flex; flex-direction: column; justify-content: center; align-items: center; transition: opacity 0.5s ease, visibility 0.5s ease; }
         .loader-ring { width: 60px; height: 60px; border: 5px solid rgba(108, 92, 231, 0.3); border-top-color: #6c5ce7; border-radius: 50%; animation: spin 1s linear infinite; margin-bottom: 20px; }
         .loader-text { color: #fff; font-size: 16px; font-weight: bold; letter-spacing: 2px; animation: pulse 1.5s infinite; }
         @keyframes spin { to { transform: rotate(360deg); } }
         @keyframes pulse { 0%, 100% { opacity: 1; } 50% { opacity: 0.5; } }
 
-        header { background: var(--header-bg); padding: 15px 20px; box-shadow: var(--shadow); display: flex; justify-content: space-between; align-items: center; position: sticky; top: 0; z-index: 100; transition: background-color 0.3s; }
-        .logo { font-size: 22px; font-weight: 800; color: var(--primary-color); display: flex; align-items: center; gap: 8px; }
-        .logo img { width: 35px; height: 35px; border-radius: 50%; object-fit: cover; box-shadow: 0 2px 5px rgba(0,0,0,0.2); }
-        
-        .header-controls { display: flex; gap: 10px; align-items: center; }
-        .theme-toggle, .lang-toggle { background: none; border: 1px solid var(--border-color); border-radius: 8px; padding: 5px 10px; font-size: 14px; font-weight: bold; color: var(--text-color); cursor: pointer; transition: transform 0.3s, background 0.3s; }
-        .theme-toggle { font-size: 20px; border: none; padding: 0; }
-        .lang-toggle:hover, .theme-toggle:hover { transform: scale(1.1); background: var(--border-color); }
-
         .hero { position: relative; background: linear-gradient(135deg, #a29bfe 0%, #6c5ce7 100%); color: #fff; padding: 80px 20px; text-align: center; border-bottom-left-radius: 30px; border-bottom-right-radius: 30px; margin-bottom: 40px; box-shadow: 0 10px 20px rgba(108, 92, 231, 0.2); overflow: hidden; }
         #particles-js { position: absolute; top: 0; left: 0; width: 100%; height: 100%; z-index: 1; }
         .hero-content { position: relative; z-index: 2; }
-        .hero h1 { font-size: 28px; margin-bottom: 15px; min-height: 45px; }
-        .hero p { font-size: 16px; opacity: 0.9; }
+        .hero h1 { font-size: 32px; margin-bottom: 15px; min-height: 45px; font-weight: 900; }
+        .hero p { font-size: 18px; opacity: 0.9; }
 
         .reveal { opacity: 0; transform: translateY(40px); transition: all 0.8s ease-out; }
         .reveal.active { opacity: 1; transform: translateY(0); }
 
         .container { max-width: 900px; margin: 0 auto; padding: 0 20px; }
-        .section-title { text-align: center; font-size: 24px; margin-bottom: 30px; color: var(--text-color); position: relative; }
+        .section-title { text-align: center; font-size: 26px; margin-bottom: 30px; color: var(--text-color); position: relative; font-weight: 800;}
         .section-title::after { content: ''; width: 60px; height: 4px; background: var(--primary-color); display: block; margin: 10px auto 0; border-radius: 2px; }
         
         .cards-wrapper { display: flex; flex-wrap: wrap; gap: 20px; justify-content: center; margin-bottom: 50px; }
         .card { background: var(--card-bg); border-radius: 20px; padding: 30px 20px; flex: 1 1 250px; text-align: center; box-shadow: var(--shadow); border: 1px solid var(--border-color); position: relative; overflow: hidden; transition: box-shadow 0.3s ease, background-color 0.3s, transform 0.3s; transform-style: preserve-3d; display: flex; flex-direction: column; justify-content: space-between; }
         .card:hover { box-shadow: 0 15px 35px rgba(108, 92, 231, 0.2); }
         .card-icon { font-size: 45px; margin-bottom: 15px; transform: translateZ(30px); }
-        .card h3 { font-size: 20px; margin-bottom: 10px; color: var(--text-color); transform: translateZ(20px); font-weight: 800;}
+        .card h3 { font-size: 22px; margin-bottom: 10px; color: var(--text-color); transform: translateZ(20px); font-weight: 800;}
         .card p { font-size: 14px; color: var(--text-muted); margin-bottom: 15px; min-height: 40px; transform: translateZ(10px); }
         
         .price-container { margin-bottom: 15px; }
@@ -75,10 +101,11 @@
         .card.featured { border: 2px solid var(--primary-color); transform: scale(1.05); z-index: 2; }
         .card.featured:hover { transform: scale(1.07); }
 
-        .btn { display: inline-block; width: 100%; padding: 12px; background: var(--primary-color); color: #fff; text-decoration: none; border-radius: 12px; font-weight: bold; transition: background 0.3s, transform 0.2s; border: none; cursor: pointer; font-size: 16px; transform: translateZ(15px); }
-        .btn:hover { background: #5a4bcf; transform: translateY(-2px); }
-        .btn-outline { background: transparent; border: 2px solid var(--primary-color); color: var(--primary-color); }
-        .btn-outline:hover { background: var(--primary-color); color: #fff; }
+        /* افکت نورانی برای دکمه‌ها */
+        .btn { display: inline-block; width: 100%; padding: 14px; background: var(--primary-color); color: #fff; text-decoration: none; border-radius: 12px; font-weight: bold; transition: all 0.3s; border: none; cursor: pointer; font-size: 16px; transform: translateZ(15px); box-shadow: 0 4px 10px rgba(108, 92, 231, 0.3); }
+        .btn:hover { background: #5a4bcf; box-shadow: 0 6px 20px rgba(108, 92, 231, 0.6); transform: translateY(-3px) translateZ(15px); }
+        .btn-outline { background: transparent; border: 2px solid var(--primary-color); color: var(--primary-color); box-shadow: none; }
+        .btn-outline:hover { background: var(--primary-color); color: #fff; box-shadow: 0 6px 20px rgba(108, 92, 231, 0.6); }
 
         .about-box, .support-box, .contact-box { background: var(--card-bg); border-radius: 20px; padding: 30px; margin-bottom: 40px; box-shadow: var(--shadow); border: 1px solid var(--border-color); }
         .support-links { display: flex; flex-direction: column; gap: 10px; margin-top: 15px; }
@@ -86,10 +113,10 @@
         .support-item:hover { background: var(--border-color); transform: translateX(-5px); }
         
         .contact-box { display: flex; flex-direction: column; gap: 15px; }
-        .contact-box input, .contact-box textarea { width: 100%; padding: 12px; border-radius: 10px; border: 1px solid var(--border-color); background: var(--bg-color); color: var(--text-color); font-family: inherit; transition: border-color 0.3s; }
-        .contact-box input:focus, .contact-box textarea:focus { outline: none; border-color: var(--primary-color); }
-        .contact-box button { align-self: flex-start; padding: 12px 30px; background: var(--primary-color); color: #fff; border: none; border-radius: 10px; cursor: pointer; font-weight: bold; transition: background 0.3s; }
-        .contact-box button:hover { background: #5a4bcf; }
+        .contact-box input, .contact-box textarea { width: 100%; padding: 14px; border-radius: 10px; border: 1px solid var(--border-color); background: var(--bg-color); color: var(--text-color); font-family: inherit; transition: border-color 0.3s; }
+        .contact-box input:focus, .contact-box textarea:focus { outline: none; border-color: var(--primary-color); box-shadow: 0 0 0 3px rgba(108, 92, 231, 0.1); }
+        .contact-box button { align-self: flex-start; padding: 12px 30px; background: var(--primary-color); color: #fff; border: none; border-radius: 10px; cursor: pointer; font-weight: bold; transition: background 0.3s, box-shadow 0.3s; }
+        .contact-box button:hover { background: #5a4bcf; box-shadow: 0 4px 15px rgba(108, 92, 231, 0.4); }
 
         footer { text-align: center; padding: 20px; background: #2d3436; color: #dfe6e9; font-size: 13px; border-top-left-radius: 30px; border-top-right-radius: 30px; }
 
@@ -104,7 +131,8 @@
         @keyframes floatAnim { 0% { transform: translateY(0); } 50% { transform: translateY(-10px); } 100% { transform: translateY(0); } }
 
         @media (max-width: 768px) { 
-            .hero h1 { font-size: 22px; } .card { flex: 1 1 100%; } .card.featured { transform: scale(1); }
+            .main-nav { display: none; } /* در موبایل منو مخفی میشه */
+            .hero h1 { font-size: 24px; } .card { flex: 1 1 100%; } .card.featured { transform: scale(1); }
             .card.featured:hover { transform: translateY(-5px); }
             .fab-container { bottom: 20px; left: 20px; } .fab-main { width: 50px; height: 50px; font-size: 24px; } .fab-option { width: 40px; height: 40px; font-size: 18px; } 
         }
@@ -122,6 +150,14 @@
             <img src="preview.jpg" alt="لوگو">
             <span data-fa="سایت ساز" data-en="Site Saz">سایت ساز</span>
         </div>
+        
+        <!-- منوی ناوبری جدید -->
+        <nav class="main-nav">
+            <a href="#websites" data-fa="خرید سایت" data-en="Buy Website">خرید سایت</a>
+            <a href="#hosts" data-fa="خرید هاست" data-en="Buy Hosting">خرید هاست</a>
+            <a href="#contact" data-fa="تماس با ما" data-en="Contact Us">تماس با ما</a>
+        </nav>
+
         <div class="header-controls">
             <button id="lang-toggle" class="lang-toggle">EN</button>
             <button id="theme-toggle" class="theme-toggle" title="تغییر حالت روشن/تاریک">🌙</button>
@@ -137,7 +173,8 @@
     </div>
     
     <div class="container">
-        <h2 class="section-title reveal" data-fa="پکیج‌های طراحی سایت 🌐" data-en="Website Design Packages 🌐">پکیج‌های طراحی سایت 🌐</h2>
+        <!-- آیدی websites اضافه شد -->
+        <h2 id="websites" class="section-title reveal" data-fa="پکیج‌های طراحی سایت 🌐" data-en="Website Design Packages 🌐">پکیج‌های طراحی سایت 🌐</h2>
         <div class="cards-wrapper reveal">
             <div class="card tilt">
                 <div class="card-icon">🌱</div>
@@ -172,7 +209,8 @@
             </div>
         </div>
 
-        <h2 class="section-title reveal" data-fa="پکیج‌های هاست پرسرعت ☁️" data-en="High-Speed Hosting Packages ☁️">پکیج‌های هاست پرسرعت ☁️</h2>
+        <!-- آیدی hosts اضافه شد -->
+        <h2 id="hosts" class="section-title reveal" data-fa="پکیج‌های هاست پرسرعت ☁️" data-en="High-Speed Hosting Packages ☁️">پکیج‌های هاست پرسرعت ☁️</h2>
         <div class="cards-wrapper reveal" style="margin-bottom: 50px;">
             <div class="card tilt" style="flex: 1 1 300px;">
                 <div class="card-icon">☁️</div>
@@ -255,7 +293,8 @@
             </div>
         </div>
 
-        <h2 class="section-title reveal" data-fa="تماس مستقیم با ما 📩" data-en="Contact Us Directly 📩">تماس مستقیم با ما 📩</h2>
+        <!-- آیدی contact اضافه شد -->
+        <h2 id="contact" class="section-title reveal" data-fa="تماس مستقیم با ما 📩" data-en="Contact Us Directly 📩">تماس مستقیم با ما 📩</h2>
         <div class="contact-box reveal">
             <form action="https://api.web3forms.com/submit" method="POST" id="contactForm">
                 <input type="hidden" name="access_key" value="4e77c81b-4ffa-407b-a02e-f2c0a43d0b2d">
