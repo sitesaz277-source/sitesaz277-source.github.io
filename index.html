@@ -14,7 +14,7 @@
     <meta property="og:image" content="https://sitesaz277-source.github.io/preview.jpg">
     <meta property="og:type" content="website">
 
-    <!-- کد ثبت گوگل (دست نزن!) -->
+    <!-- ⚠️ کد ثبت گوگل (دست نزن!) -->
     <meta name="google-site-verification" content="PsGFicwlm8Y_eb_uEx8ZZiYsIm8dShp16SRsou5nK4o" />
 
     <style>
@@ -32,6 +32,9 @@
         body { background-color: var(--bg-color); color: var(--text-color); line-height: 1.6; transition: background-color 0.3s, color 0.3s; overflow-x: hidden; }
         
         header { background: var(--header-bg); padding: 15px 20px; box-shadow: var(--shadow); display: flex; justify-content: space-between; align-items: center; position: sticky; top: 0; z-index: 100; transition: background-color 0.3s; }
+        .header-right { display: flex; align-items: center; gap: 12px; }
+        .menu-toggle { background: none; border: 1px solid var(--border-color); border-radius: 8px; color: var(--text-color); font-size: 18px; padding: 8px 11px; cursor: pointer; transition: background 0.3s, transform 0.3s; }
+        .menu-toggle:hover { background: var(--border-color); transform: scale(1.05); }
         .logo { font-size: 24px; font-weight: 800; display: flex; align-items: center; gap: 8px; }
         .logo span { background: linear-gradient(45deg, #6c5ce7, #a29bfe, #00b894); -webkit-background-clip: text; -webkit-text-fill-color: transparent; font-weight: 900; }
         .logo img { width: 35px; height: 35px; border-radius: 50%; object-fit: cover; box-shadow: 0 2px 5px rgba(0,0,0,0.2); }
@@ -44,6 +47,20 @@
         .theme-toggle, .lang-toggle { background: none; border: 1px solid var(--border-color); border-radius: 8px; padding: 5px 10px; font-size: 14px; font-weight: bold; color: var(--text-color); cursor: pointer; transition: transform 0.3s, background 0.3s; }
         .theme-toggle { font-size: 20px; border: none; padding: 0; }
         .lang-toggle:hover, .theme-toggle:hover { transform: scale(1.1); background: var(--border-color); }
+
+        /* منوی کشویی کناری */
+        .drawer-overlay { position: fixed; inset: 0; background: rgba(0,0,0,0.5); z-index: 1999; opacity: 0; visibility: hidden; transition: opacity 0.3s, visibility 0.3s; }
+        .drawer-overlay.active { opacity: 1; visibility: visible; }
+        .side-drawer { position: fixed; top: 0; right: -320px; width: 280px; height: 100vh; background: var(--card-bg); border-left: 1px solid var(--border-color); box-shadow: -5px 0 20px rgba(0,0,0,0.2); z-index: 2000; transition: right 0.3s ease; display: flex; flex-direction: column; padding: 20px; overflow-y: auto; }
+        .side-drawer.active { right: 0; }
+        html[dir="ltr"] .side-drawer { right: auto; left: -320px; border-left: none; border-right: 1px solid var(--border-color); box-shadow: 5px 0 20px rgba(0,0,0,0.2); transition: left 0.3s ease; }
+        html[dir="ltr"] .side-drawer.active { left: 0; }
+        .drawer-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px; font-weight: 800; color: var(--primary-color); font-size: 20px; }
+        .drawer-close { background: none; border: none; font-size: 28px; line-height: 1; color: var(--text-color); cursor: pointer; }
+        .drawer-links { display: flex; flex-direction: column; gap: 8px; }
+        .drawer-links a { display: flex; align-items: center; gap: 12px; padding: 12px 14px; border-radius: 10px; text-decoration: none; color: var(--text-color); font-weight: 600; transition: background 0.2s, transform 0.2s; }
+        .drawer-links a:hover { background: var(--bg-color); transform: translateX(-4px); }
+        .drawer-links a i { color: var(--primary-color); width: 20px; text-align: center; }
 
         #preloader { position: fixed; top: 0; left: 0; width: 100%; height: 100%; background-color: #1a1a2e; z-index: 99999; display: flex; flex-direction: column; justify-content: center; align-items: center; transition: opacity 0.5s ease, visibility 0.5s ease; }
         .loader-ring { width: 60px; height: 60px; border: 5px solid rgba(108, 92, 231, 0.3); border-top-color: #6c5ce7; border-radius: 50%; animation: spin 1s linear infinite; margin-bottom: 20px; }
@@ -61,14 +78,14 @@
         .reveal.active { opacity: 1; transform: translateY(0); }
 
         .container { max-width: 900px; margin: 0 auto; padding: 0 20px; }
-        .section-title { text-align: center; font-size: 26px; margin-bottom: 30px; color: var(--text-color); position: relative; font-weight: 800;}
+        .section-title { text-align: center; font-size: 26px; margin-bottom: 30px; color: var(--text-color); position: relative; font-weight: 800; }
         .section-title::after { content: ''; width: 60px; height: 4px; background: var(--primary-color); display: block; margin: 10px auto 0; border-radius: 2px; }
         
         .cards-wrapper { display: flex; flex-wrap: wrap; gap: 20px; justify-content: center; margin-bottom: 50px; }
         .card { background: var(--card-bg); border-radius: 20px; padding: 30px 20px; flex: 1 1 250px; text-align: center; box-shadow: var(--shadow); border: 1px solid var(--border-color); position: relative; overflow: hidden; transition: box-shadow 0.3s ease, background-color 0.3s, transform 0.3s; transform-style: preserve-3d; display: flex; flex-direction: column; justify-content: space-between; }
         .card:hover { box-shadow: 0 15px 35px rgba(108, 92, 231, 0.2); }
         .card-icon { font-size: 45px; margin-bottom: 15px; transform: translateZ(30px); }
-        .card h3 { font-size: 22px; margin-bottom: 10px; color: var(--text-color); transform: translateZ(20px); font-weight: 800;}
+        .card h3 { font-size: 22px; margin-bottom: 10px; color: var(--text-color); transform: translateZ(20px); font-weight: 800; }
         .card p { font-size: 14px; color: var(--text-muted); margin-bottom: 15px; min-height: 40px; transform: translateZ(10px); }
         
         .price-container { margin-bottom: 15px; }
@@ -92,15 +109,12 @@
         .support-item { display: flex; align-items: center; gap: 15px; background: var(--bg-color); padding: 12px 15px; border-radius: 10px; text-decoration: none; color: var(--text-color); font-weight: bold; transition: background 0.2s, transform 0.2s; }
         .support-item:hover { background: var(--border-color); transform: translateX(-5px); }
         
-        /* استایل وبلاگ */
         .blog-box { display: flex; flex-direction: column; gap: 20px; }
         .blog-post { border-bottom: 1px solid var(--border-color); padding-bottom: 15px; }
         .blog-post:last-child { border-bottom: none; }
         .blog-post h4 { font-size: 18px; margin-bottom: 5px; color: var(--primary-color); }
         .blog-post p { font-size: 14px; color: var(--text-muted); }
-        .blog-post a { color: var(--primary-color); text-decoration: none; font-weight: bold; font-size: 13px; }
 
-        /* استایل سوالات متداول (FAQ) */
         .faq-box { display: flex; flex-direction: column; gap: 10px; }
         .faq-item { background: var(--bg-color); border-radius: 10px; overflow: hidden; }
         .faq-question { width: 100%; padding: 15px; text-align: right; background: none; border: none; font-size: 16px; font-weight: bold; color: var(--text-color); cursor: pointer; display: flex; justify-content: space-between; align-items: center; font-family: inherit; }
@@ -109,10 +123,10 @@
         .faq-answer { padding: 0 15px; max-height: 0; overflow: hidden; transition: max-height 0.3s ease-out, padding 0.3s ease-out; font-size: 14px; color: var(--text-muted); }
         .faq-item.active .faq-answer { max-height: 200px; padding-bottom: 15px; }
 
-        /* استایل خبرنامه */
         .newsletter-box { display: flex; flex-direction: column; gap: 15px; align-items: center; text-align: center; }
         .newsletter-box input { width: 100%; max-width: 400px; padding: 14px; border-radius: 10px; border: 1px solid var(--border-color); background: var(--bg-color); color: var(--text-color); font-family: inherit; }
         .newsletter-box button { padding: 12px 30px; background: var(--primary-color); color: #fff; border: none; border-radius: 10px; cursor: pointer; font-weight: bold; transition: background 0.3s; }
+        .newsletter-box button:hover { background: #5a4bcf; }
         
         .contact-box { display: flex; flex-direction: column; gap: 15px; }
         .contact-box input, .contact-box textarea { width: 100%; padding: 14px; border-radius: 10px; border: 1px solid var(--border-color); background: var(--bg-color); color: var(--text-color); font-family: inherit; transition: border-color 0.3s; }
@@ -148,9 +162,12 @@
     </div>
 
     <header>
-        <div class="logo">
-            <img src="preview.jpg" alt="لوگو">
-            <span data-fa="سایت ساز" data-en="Site Saz">سایت ساز</span>
+        <div class="header-right">
+            <button class="menu-toggle" id="menu-toggle" aria-label="Menu"><i class="fas fa-bars"></i></button>
+            <div class="logo">
+                <img src="preview.jpg" alt="لوگو">
+                <span data-fa="سایت ساز" data-en="Site Saz">سایت ساز</span>
+            </div>
         </div>
         
         <nav class="main-nav">
@@ -164,6 +181,26 @@
             <button id="theme-toggle" class="theme-toggle" title="تغییر حالت روشن/تاریک">🌙</button>
         </div>
     </header>
+
+    <!-- منوی کشویی کناری -->
+    <div class="drawer-overlay" id="drawerOverlay"></div>
+    <aside class="side-drawer" id="sideDrawer">
+        <div class="drawer-header">
+            <span data-fa="منوی سایت" data-en="Site Menu">منوی سایت</span>
+            <button class="drawer-close" id="drawerClose">&times;</button>
+        </div>
+        <div class="drawer-links">
+            <a href="#websites"><i class="fas fa-globe"></i><span data-fa="قیمت سایت" data-en="Website Prices">قیمت سایت</span></a>
+            <a href="#hosts"><i class="fas fa-cloud"></i><span data-fa="قیمت هاست" data-en="Hosting Prices">قیمت هاست</span></a>
+            <a href="#portfolio"><i class="fas fa-briefcase"></i><span data-fa="نمونه کارها" data-en="Portfolio">نمونه کارها</span></a>
+            <a href="#blog"><i class="fas fa-newspaper"></i><span data-fa="مقالات" data-en="Blog">مقالات</span></a>
+            <a href="#faq"><i class="fas fa-question-circle"></i><span data-fa="سوالات متداول" data-en="FAQ">سوالات متداول</span></a>
+            <a href="#about"><i class="fas fa-handshake"></i><span data-fa="درباره ما" data-en="About Us">درباره ما</span></a>
+            <a href="#support"><i class="fas fa-headset"></i><span data-fa="پشتیبانی" data-en="Support">پشتیبانی</span></a>
+            <a href="#newsletter"><i class="fas fa-envelope"></i><span data-fa="خبرنامه" data-en="Newsletter">خبرنامه</span></a>
+            <a href="#contact"><i class="fas fa-paper-plane"></i><span data-fa="تماس با ما" data-en="Contact Us">تماس با ما</span></a>
+        </div>
+    </aside>
     
     <div class="hero">
         <canvas id="particles-js"></canvas>
@@ -174,7 +211,7 @@
     </div>
     
     <div class="container">
-        <!-- بخش سایت‌ها -->
+        <!-- پکیج‌های سایت -->
         <h2 id="websites" class="section-title reveal" data-fa="پکیج‌های طراحی سایت 🌐" data-en="Website Design Packages 🌐">پکیج‌های طراحی سایت 🌐</h2>
         <div class="cards-wrapper reveal">
             <div class="card tilt">
@@ -210,7 +247,7 @@
             </div>
         </div>
 
-        <!-- بخش هاست‌ها -->
+        <!-- پکیج‌های هاست -->
         <h2 id="hosts" class="section-title reveal" data-fa="پکیج‌های هاست پرسرعت ☁️" data-en="High-Speed Hosting Packages ☁️">پکیج‌های هاست پرسرعت ☁️</h2>
         <div class="cards-wrapper reveal" style="margin-bottom: 50px;">
             <div class="card tilt" style="flex: 1 1 300px;">
@@ -235,27 +272,8 @@
             </div>
         </div>
 
-        <!-- وبلاگ (جدید) -->
-        <h2 class="section-title reveal" data-fa="مقالات و آموزش‌ها 📝" data-en="Blog & Articles 📝">مقالات و آموزش‌ها 📝</h2>
-        <div class="blog-box reveal">
-            <div class="blog-post">
-                <h4 data-fa="چرا داشتن سایت برای کسب‌وکار ضروری است؟" data-en="Why is having a website essential for business?">چرا داشتن سایت برای کسب‌وکار ضروری است؟</h4>
-                <p data-fa="در دنیای امروز، اولین جایی که مشتری شما را پیدا می‌کند، اینترنت است. داشتن یک سایت حرفه‌ای اعتماد را جلب می‌کند." data-en="In today's world, the first place your customer finds you is the internet. Having a professional website builds trust.">در دنیای امروز، اولین جایی که مشتری شما را پیدا می‌کند، اینترنت است. داشتن یک سایت حرفه‌ای اعتماد را جلب می‌کند.</p>
-            </div>
-            <div class="blog-post">
-                <h4 data-fa="تفاوت هاست اشتراکی و اختصاصی چیست؟" data-en="What is the difference between shared and dedicated hosting?">تفاوت هاست اشتراکی و اختصاصی چیست؟</h4>
-                <p data-fa="هاست اشتراکی برای شروع عالی است، اما اگر سایت شما پربازدید شود، هاست اختصاصی سرعت و امنیت بیشتری می‌دهد." data-en="Shared hosting is great for starting out, but if your site gets high traffic, dedicated hosting provides more speed and security.">هاست اشتراکی برای شروع عالی است، اما اگر سایت شما پربازدید شود، هاست اختصاصی سرعت و امنیت بیشتری می‌دهد.</p>
-            </div>
-            <div class="blog-post">
-                <h4 data-fa="چطور یک سایت اقتصادی و مقرون‌به‌صرفه بسازیم؟" data-en="How to build an economical and affordable website?">چطور یک سایت اقتصادی و مقرون‌به‌صرفه بسازیم؟</h4>
-                <p data-fa="با انتخاب پکیج‌های مناسب و استفاده از قالب‌های آماده می‌توانید با هزینه کم، یک سایت کاربردی داشته باشید." data-en="By choosing the right packages and using ready-made templates, you can have a functional website at a low cost.">با انتخاب پکیج‌های مناسب و استفاده از قالب‌های آماده می‌توانید با هزینه کم، یک سایت کاربردی داشته باشید.</p>
-            </div>
-        </div>
-
-        <!-- سوالات متداول (جدید) -->
-        <h2 class="section-title reveal" data-fa="سوالات متداول ❓" data-en="Frequently Asked Questions ❓">سوالات متداول ❓</h2>
-                <!-- نمونه کارها -->
-        <h2 class="section-title reveal" data-fa="نمونه کارهای ما 💼" data-en="Our Portfolio 💼">نمونه کارهای ما 💼</h2>
+        <!-- نمونه کارها -->
+        <h2 id="portfolio" class="section-title reveal" data-fa="نمونه کارهای ما 💼" data-en="Our Portfolio 💼">نمونه کارهای ما 💼</h2>
         <div class="cards-wrapper reveal" style="margin-bottom: 50px;">
             <div class="card tilt" style="flex: 1 1 250px; padding: 0; overflow: hidden; cursor: pointer;">
                 <img src="work1.png" alt="سایت فروشگاهی" style="width: 100%; height: 180px; object-fit: cover;">
@@ -279,6 +297,26 @@
                 </div>
             </div>
         </div>
+
+        <!-- مقالات -->
+        <h2 id="blog" class="section-title reveal" data-fa="مقالات و آموزش‌ها 📝" data-en="Blog & Articles 📝">مقالات و آموزش‌ها 📝</h2>
+        <div class="blog-box reveal">
+            <div class="blog-post">
+                <h4 data-fa="چرا داشتن سایت برای کسب‌وکار ضروری است؟" data-en="Why is having a website essential for business?">چرا داشتن سایت برای کسب‌وکار ضروری است؟</h4>
+                <p data-fa="در دنیای امروز، اولین جایی که مشتری شما را پیدا می‌کند، اینترنت است. داشتن یک سایت حرفه‌ای اعتماد را جلب می‌کند." data-en="In today's world, the first place your customer finds you is the internet. Having a professional website builds trust.">در دنیای امروز، اولین جایی که مشتری شما را پیدا می‌کند، اینترنت است. داشتن یک سایت حرفه‌ای اعتماد را جلب می‌کند.</p>
+            </div>
+            <div class="blog-post">
+                <h4 data-fa="تفاوت هاست اشتراکی و اختصاصی چیست؟" data-en="What is the difference between shared and dedicated hosting?">تفاوت هاست اشتراکی و اختصاصی چیست؟</h4>
+                <p data-fa="هاست اشتراکی برای شروع عالی است، اما اگر سایت شما پربازدید شود، هاست اختصاصی سرعت و امنیت بیشتری می‌دهد." data-en="Shared hosting is great for starting out, but if your site gets high traffic, dedicated hosting provides more speed and security.">هاست اشتراکی برای شروع عالی است، اما اگر سایت شما پربازدید شود، هاست اختصاصی سرعت و امنیت بیشتری می‌دهد.</p>
+            </div>
+            <div class="blog-post">
+                <h4 data-fa="چطور یک سایت اقتصادی و مقرون‌به‌صرفه بسازیم؟" data-en="How to build an economical and affordable website?">چطور یک سایت اقتصادی و مقرون‌به‌صرفه بسازیم؟</h4>
+                <p data-fa="با انتخاب پکیج‌های مناسب و استفاده از قالب‌های آماده می‌توانید با هزینه کم، یک سایت کاربردی داشته باشید." data-en="By choosing the right packages and using ready-made templates, you can have a functional website at a low cost.">با انتخاب پکیج‌های مناسب و استفاده از قالب‌های آماده می‌توانید با هزینه کم، یک سایت کاربردی داشته باشید.</p>
+            </div>
+        </div>
+
+        <!-- سوالات متداول -->
+        <h2 id="faq" class="section-title reveal" data-fa="سوالات متداول ❓" data-en="Frequently Asked Questions ❓">سوالات متداول ❓</h2>
         <div class="faq-box reveal">
             <div class="faq-item">
                 <button class="faq-question" data-fa="چگونه سفارش خود را ثبت کنم؟" data-en="How do I place an order?">چگونه سفارش خود را ثبت کنم؟</button>
@@ -294,8 +332,8 @@
             </div>
         </div>
 
-        <!-- خبرنامه (جدید) -->
-        <h2 class="section-title reveal" data-fa="عضویت در خبرنامه 📧" data-en="Newsletter Subscription 📧">عضویت در خبرنامه 📧</h2>
+        <!-- خبرنامه -->
+        <h2 id="newsletter" class="section-title reveal" data-fa="عضویت در خبرنامه 📧" data-en="Newsletter Subscription 📧">عضویت در خبرنامه 📧</h2>
         <div class="newsletter-box reveal">
             <p data-fa="با عضویت در خبرنامه، از تخفیف‌ها و مقالات جدید باخبر شوید." data-en="Subscribe to our newsletter to stay informed about discounts and new articles.">با عضویت در خبرنامه، از تخفیف‌ها و مقالات جدید باخبر شوید.</p>
             <form action="https://api.web3forms.com/submit" method="POST" id="newsletterForm">
@@ -308,13 +346,13 @@
         </div>
 
         <!-- درباره ما -->
-        <h2 class="section-title reveal" data-fa="درباره ما 🤝" data-en="About Us 🤝">درباره ما 🤝</h2>
+        <h2 id="about" class="section-title reveal" data-fa="درباره ما 🤝" data-en="About Us 🤝">درباره ما 🤝</h2>
         <div class="about-box reveal">
             <p data-fa="ما در <strong>سایت ساز</strong> با سال‌ها تجربه در زمینه طراحی وب و میزبانی، آماده‌ایم تا ایده‌های شما را به واقعیت تبدیل کنیم. هدف ما ارائه بهترین کیفیت با مناسب‌ترین قیمت و پشتیبانی واقعی است. اگر به دنبال یک شروع قوی در دنیای وب هستید، ما کنار شما هستیم! ✨" data-en="At <strong>Site Saz</strong>, with years of experience in web design and hosting, we are ready to turn your ideas into reality. Our goal is to provide the best quality at the most reasonable price with real support. If you are looking for a strong start in the world of the web, we are by your side! ✨">ما در <strong>سایت ساز</strong> با سال‌ها تجربه در زمینه طراحی وب و میزبانی، آماده‌ایم تا ایده‌های شما را به واقعیت تبدیل کنیم. هدف ما ارائه بهترین کیفیت با مناسب‌ترین قیمت و پشتیبانی واقعی است. اگر به دنبال یک شروع قوی در دنیای وب هستید، ما کنار شما هستیم! ✨</p>
         </div>
         
         <!-- پشتیبانی -->
-        <h2 class="section-title reveal" data-fa="پشتیبانی 📞" data-en="Support 📞">پشتیبانی 📞</h2>
+        <h2 id="support" class="section-title reveal" data-fa="پشتیبانی 📞" data-en="Support 📞">پشتیبانی 📞</h2>
         <div class="support-box reveal">
             <p data-fa="برای سفارش، مشاوره یا پیگیری مشکلات، از طریق آیدی‌های زیر با ما در ارتباط باشید:" data-en="For orders, consultation, or tracking issues, contact us via the following IDs:">برای سفارش، مشاوره یا پیگیری مشکلات، از طریق آیدی‌های زیر با ما در ارتباط باشید:</p>
             <div class="support-links">
@@ -351,18 +389,22 @@
     </div>
 
     <script>
+        // Preloader
         window.addEventListener('load', () => { const preloader = document.getElementById('preloader'); preloader.style.opacity = '0'; setTimeout(() => { preloader.style.display = 'none'; }, 500); });
+
+        // Dark mode
         const themeToggleBtn = document.getElementById('theme-toggle'); const currentTheme = localStorage.getItem('theme');
         if (currentTheme) { document.documentElement.setAttribute('data-theme', currentTheme); if (currentTheme === 'dark') themeToggleBtn.textContent = '☀️'; }
         themeToggleBtn.addEventListener('click', () => { let theme = document.documentElement.getAttribute('data-theme'); if (theme === 'dark') { document.documentElement.setAttribute('data-theme', 'light'); localStorage.setItem('theme', 'light'); themeToggleBtn.textContent = '🌙'; } else { document.documentElement.setAttribute('data-theme', 'dark'); localStorage.setItem('theme', 'dark'); themeToggleBtn.textContent = '☀️'; } });
 
+        // Language switcher
         const langToggleBtn = document.getElementById('lang-toggle');
         const currentLang = localStorage.getItem('lang') || 'fa';
         function setLanguage(lang) {
             document.documentElement.lang = lang;
             document.documentElement.dir = lang === 'en' ? 'ltr' : 'rtl';
             document.querySelectorAll('[data-fa]').forEach(el => {
-                if(el.tagName === 'INPUT' || el.tagName === 'TEXTAREA') { el.placeholder = el.getAttribute(`data-${lang}-placeholder`); } 
+                if(el.tagName === 'INPUT' || el.tagName === 'TEXTAREA') { el.placeholder = el.getAttribute(`data-${lang}-placeholder`); }
                 else { el.innerHTML = el.getAttribute(`data-${lang}`); }
             });
             document.querySelectorAll('input[data-fa-placeholder]').forEach(el => { el.placeholder = el.getAttribute(`data-${lang}-placeholder`); });
@@ -373,10 +415,11 @@
         if (currentLang === 'en') { setLanguage('en'); } else { langToggleBtn.textContent = 'EN'; }
         langToggleBtn.addEventListener('click', () => { const newLang = document.documentElement.lang === 'fa' ? 'en' : 'fa'; setLanguage(newLang); resetTypewriter(); });
 
+        // Typewriter
         let texts = []; let count = 0, index = 0, currentText = '', letter = '', typeTimeout;
         function resetTypewriter() {
             clearTimeout(typeTimeout); count = 0; index = 0; letter = '';
-            if (document.documentElement.lang === 'en') { texts = ["Build your future with us! 💻", "Make your website professional! 🚀", "Go online with us! ✨"]; } 
+            if (document.documentElement.lang === 'en') { texts = ["Build your future with us! 💻", "Make your website professional! 🚀", "Go online with us! ✨"]; }
             else { texts = ["آینده کسب‌وکارت رو با ما بساز! 💻", "سایتت رو حرفه‌ای و مدرن کن! 🚀", "با ما آنلاین شو! ✨"]; }
             type();
         }
@@ -387,16 +430,32 @@
         }
         resetTypewriter();
 
+        // Particles
         const canvas = document.getElementById('particles-js'); const ctx = canvas.getContext('2d'); let particlesArray = []; canvas.width = window.innerWidth; canvas.height = document.querySelector('.hero').offsetHeight;
         class Particle { constructor() { this.x = Math.random() * canvas.width; this.y = canvas.height; this.size = Math.random() * 3 + 1; this.speedY = Math.random() * 1.5 + 0.5; this.speedX = (Math.random() - 0.5) * 0.5; this.opacity = Math.random() * 0.5 + 0.2; } update() { this.y -= this.speedY; this.x += this.speedX; if (this.y < 0) { this.y = canvas.height; this.x = Math.random() * canvas.width; } } draw() { ctx.fillStyle = `rgba(255, 255, 255, ${this.opacity})`; ctx.beginPath(); ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2); ctx.fill(); } }
         for (let i = 0; i < 50; i++) particlesArray.push(new Particle());
         function animateParticles() { ctx.clearRect(0, 0, canvas.width, canvas.height); particlesArray.forEach(p => { p.update(); p.draw(); }); requestAnimationFrame(animateParticles); } animateParticles();
 
+        // 3D tilt & reveal
         const cards = document.querySelectorAll('.tilt'); cards.forEach(card => { card.addEventListener('mousemove', (e) => { const rect = card.getBoundingClientRect(); const x = e.clientX - rect.left; const y = e.clientY - rect.top; const centerX = rect.width / 2; const centerY = rect.height / 2; const rotateX = ((y - centerY) / centerY) * -10; const rotateY = ((x - centerX) / centerX) * 10; card.style.transform = `perspective(1000px) rotateX(${rotateX}deg) rotateY(${rotateY}deg) scale3d(1.02, 1.02, 1.02)`; }); card.addEventListener('mouseleave', () => { card.style.transform = `perspective(1000px) rotateX(0deg) rotateY(0deg) scale3d(1, 1, 1)`; }); });
         function reveal() { var reveals = document.querySelectorAll(".reveal"); for (var i = 0; i < reveals.length; i++) { var windowHeight = window.innerHeight; var elementTop = reveals[i].getBoundingClientRect().top; if (elementTop < windowHeight - 100) reveals[i].classList.add("active"); } } window.addEventListener("scroll", reveal); reveal();
+
+        // FAB
         document.getElementById('fabMain').addEventListener('click', function(e) { e.preventDefault(); document.getElementById('fabContainer').classList.toggle('active'); });
-    
-        // اسکریپت سوالات متداول
+
+        // Side drawer menu
+        const menuToggle = document.getElementById('menu-toggle');
+        const sideDrawer = document.getElementById('sideDrawer');
+        const drawerOverlay = document.getElementById('drawerOverlay');
+        const drawerClose = document.getElementById('drawerClose');
+        function openDrawer() { sideDrawer.classList.add('active'); drawerOverlay.classList.add('active'); }
+        function closeDrawer() { sideDrawer.classList.remove('active'); drawerOverlay.classList.remove('active'); }
+        menuToggle.addEventListener('click', openDrawer);
+        drawerClose.addEventListener('click', closeDrawer);
+        drawerOverlay.addEventListener('click', closeDrawer);
+        document.querySelectorAll('.drawer-links a').forEach(link => link.addEventListener('click', closeDrawer));
+
+        // FAQ accordion
         document.querySelectorAll('.faq-question').forEach(button => {
             button.addEventListener('click', () => {
                 const faqItem = button.parentElement;
@@ -404,7 +463,7 @@
             });
         });
 
-        // اسکریپت فرم‌ها (تماس و خبرنامه)
+        // Forms (contact + newsletter)
         function handleForm(formId, statusId, successMessage) {
             const form = document.getElementById(formId);
             const status = document.getElementById(statusId);
